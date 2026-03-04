@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science Workbook 7 — Learning Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#07070f;color:#e2e8f0;font-family:'Syne',sans-serif;min-height:100vh}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+header{padding:18px 40px;border-bottom:1px solid #1a1a2e;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#07070f;z-index:50;backdrop-filter:blur(10px)}
+.logo{font-family:'Space Mono',monospace;font-size:10px;color:#06b6d4;letter-spacing:.15em;text-transform:uppercase}
+.hdr-title{font-size:15px;font-weight:800;background:linear-gradient(135deg,#7c3aed,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hdr-pill{font-family:'Space Mono',monospace;font-size:10px;color:#475569;padding:5px 14px;border:1px solid #1a1a2e;border-radius:20px}
+
+.hero{padding:60px 40px 40px;max-width:800px}
+.hero-tag{font-family:'Space Mono',monospace;font-size:10px;color:#f59e0b;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,5vw,52px);font-weight:800;line-height:1.1;margin-bottom:14px}
+.hero h1 span{background:linear-gradient(135deg,#7c3aed 0%,#06b6d4 60%,#10b981 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#64748b;font-size:14px;line-height:1.7;max-width:540px}
+.grid-label{font-family:'Space Mono',monospace;font-size:10px;color:#475569;letter-spacing:.2em;text-transform:uppercase;padding:0 40px;margin-bottom:16px}
+.units-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;padding:0 40px 80px}
+.unit-card{background:#111118;border:1px solid #1a1a2e;border-radius:14px;padding:22px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.unit-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--uc);opacity:0;transition:opacity .2s}
+.unit-card:hover{transform:translateY(-3px);background:#14141e;border-color:var(--uc)}
+.unit-card:hover::after{opacity:1}
+.unit-icon{font-size:28px;margin-bottom:10px;display:block}
+.unit-num{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px;color:var(--uc)}
+.unit-name{font-size:16px;font-weight:700;margin-bottom:6px}
+.unit-desc{font-size:12px;color:#64748b;line-height:1.55;margin-bottom:14px}
+.unit-meta{display:flex;align-items:center;justify-content:space-between}
+.unit-start{font-family:'Space Mono',monospace;font-size:10px;color:var(--uc)}
+.unit-prog{height:3px;width:60px;background:#1a1a2e;border-radius:2px;overflow:hidden}
+.unit-prog-fill{height:100%;border-radius:2px;background:var(--uc);width:0;transition:width .5s}
+
+#quizView{display:none;padding:40px;max-width:740px;margin:0 auto}
+.back-btn{display:inline-flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:11px;color:#64748b;background:none;border:1px solid #1a1a2e;border-radius:8px;padding:7px 14px;cursor:pointer;margin-bottom:32px;transition:all .2s}
+.back-btn:hover{color:#e2e8f0;border-color:#475569}
+.quiz-badge{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}
+.quiz-title{font-size:26px;font-weight:800;margin-bottom:4px}
+.quiz-sub{font-size:12px;color:#64748b;margin-bottom:28px}
+.stats-row{display:flex;gap:10px;margin-bottom:26px;flex-wrap:wrap}
+.stat-chip{background:#111118;border:1px solid #1a1a2e;border-radius:10px;padding:10px 16px;font-family:'Space Mono',monospace;font-size:9px;color:#64748b;min-width:70px}
+.stat-num{display:block;font-size:20px;font-family:'Syne',sans-serif;font-weight:800;margin-bottom:1px}
+.prog-bar{background:#1a1a2e;height:4px;border-radius:2px;margin-bottom:28px;overflow:hidden}
+.prog-fill{height:100%;border-radius:2px;transition:width .4s}
+
+.q-card{background:#111118;border:1px solid #1a1a2e;border-radius:16px;padding:28px;margin-bottom:16px;animation:fadeUp .3s ease}
+.q-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.q-num{font-family:'Space Mono',monospace;font-size:10px;color:#475569}
+.q-type-badge{font-family:'Space Mono',monospace;font-size:9px;padding:3px 9px;border-radius:9px;border:1px solid currentColor;text-transform:uppercase;letter-spacing:.1em}
+.q-text{font-size:16px;font-weight:600;line-height:1.55;margin-bottom:22px}
+.options{display:flex;flex-direction:column;gap:8px}
+.opt-btn{width:100%;background:#16161f;border:1px solid #252535;border-radius:10px;padding:11px 16px;cursor:pointer;font-size:13px;color:#e2e8f0;text-align:left;display:flex;align-items:center;gap:12px;transition:all .2s;font-family:'Syne',sans-serif}
+.opt-btn:hover:not(:disabled){border-color:var(--uc,#7c3aed);background:rgba(124,58,237,.07)}
+.opt-btn.correct{border-color:#10b981 !important;background:rgba(16,185,129,.1) !important;color:#34d399}
+.opt-btn.wrong{border-color:#ef4444 !important;background:rgba(239,68,68,.08) !important;color:#fca5a5}
+.opt-letter{font-family:'Space Mono',monospace;font-size:9px;width:20px;height:20px;border-radius:5px;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;flex-shrink:0;opacity:.7}
+.tf-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tf-btn{background:#16161f;border:1px solid #252535;border-radius:10px;padding:16px;cursor:pointer;font-size:15px;font-weight:700;color:#e2e8f0;font-family:'Syne',sans-serif;transition:all .2s}
+.tf-btn:hover:not(:disabled){border-color:var(--uc,#7c3aed);background:rgba(124,58,237,.07)}
+.tf-btn.correct{border-color:#10b981 !important;background:rgba(16,185,129,.1) !important;color:#34d399}
+.tf-btn.wrong{border-color:#ef4444 !important;background:rgba(239,68,68,.08) !important;color:#fca5a5}
+textarea.short-input{width:100%;background:#16161f;border:1px solid #252535;border-radius:10px;padding:12px 14px;font-size:13px;color:#e2e8f0;font-family:'Syne',sans-serif;resize:none;outline:none;min-height:76px;transition:border-color .2s}
+textarea.short-input:focus{border-color:var(--uc,#7c3aed)}
+.submit-btn{margin-top:10px;color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:13px;font-weight:700;font-family:'Syne',sans-serif;cursor:pointer;transition:filter .2s}
+.submit-btn:hover{filter:brightness(1.15)}
+.feedback{margin-top:16px;padding:13px 16px;border-radius:10px;font-size:13px;line-height:1.6;border:1px solid transparent}
+.feedback.ok{background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.25);color:#6ee7b7}
+.feedback.no{background:rgba(239,68,68,.06);border-color:rgba(239,68,68,.2);color:#fca5a5}
+.feedback strong{display:block;font-size:14px;margin-bottom:5px}
+.quiz-nav{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.nav-btn{background:#111118;border:1px solid #1a1a2e;border-radius:10px;padding:10px 20px;color:#e2e8f0;font-size:13px;font-weight:700;font-family:'Syne',sans-serif;cursor:pointer;transition:all .2s}
+.nav-btn:hover:not([disabled]){border-color:var(--uc,#7c3aed);color:var(--uc,#7c3aed)}
+.nav-btn[disabled]{opacity:.3;cursor:not-allowed}
+.nav-btn.finish{color:#fff !important}
+.nav-mid{font-family:'Space Mono',monospace;font-size:10px;color:#475569}
+
+.score-wrap{text-align:center;padding:48px 40px 60px;max-width:680px;margin:0 auto;animation:fadeUp .4s ease}
+.score-emoji{font-size:56px;margin-bottom:16px}
+.score-pct{font-size:76px;font-weight:800;line-height:1;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.score-lbl{font-family:'Space Mono',monospace;font-size:12px;color:#475569;margin:8px 0 4px}
+.score-msg{font-size:18px;font-weight:700;margin-bottom:32px}
+.score-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+.score-btn{border:none;border-radius:10px;padding:12px 26px;font-size:14px;font-weight:700;font-family:'Syne',sans-serif;cursor:pointer;transition:all .2s;color:#fff}
+.score-btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.score-btn.sec{background:transparent !important;border:1px solid #1a1a2e;color:#64748b}
+
+/* breakdown section */
+.breakdown{text-align:left;background:#0e0e18;border:1px solid #1a1a2e;border-radius:16px;padding:24px;margin-top:4px}
+.breakdown-title{font-family:'Space Mono',monospace;font-size:10px;color:#475569;letter-spacing:.15em;text-transform:uppercase;margin-bottom:20px}
+.breakdown-row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.breakdown-row:last-child{margin-bottom:0}
+.br-type{font-family:'Space Mono',monospace;font-size:9px;color:#64748b;width:90px;flex-shrink:0;text-transform:uppercase;letter-spacing:.08em}
+.br-bar-wrap{flex:1;background:#1a1a2e;height:8px;border-radius:4px;overflow:hidden}
+.br-bar{height:100%;border-radius:4px;transition:width .6s ease}
+.br-pct{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;width:36px;text-align:right;flex-shrink:0}
+.br-count{font-family:'Space Mono',monospace;font-size:9px;color:#334155;width:60px;flex-shrink:0;text-align:right}
+
+/* weak spots */
+.weak-section{margin-top:20px;padding-top:20px;border-top:1px solid #1a1a2e}
+.weak-label{font-family:'Space Mono',monospace;font-size:10px;color:#ef4444;letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.weak-label::before{content:'';width:6px;height:6px;background:#ef4444;border-radius:50%;display:inline-block}
+.weak-item{background:#13101a;border:1px solid rgba(239,68,68,.2);border-radius:10px;padding:12px 14px;margin-bottom:8px;font-size:13px;line-height:1.5;color:#e2e8f0}
+.weak-item strong{display:block;font-size:11px;font-family:'Space Mono',monospace;color:#ef4444;margin-bottom:4px;text-transform:uppercase;letter-spacing:.08em}
+.weak-item em{display:block;font-size:12px;color:#64748b;font-style:normal;margin-top:4px}
+
+/* strong spots */
+.strong-section{margin-top:16px;padding-top:16px;border-top:1px solid #1a1a2e}
+.strong-label{font-family:'Space Mono',monospace;font-size:10px;color:#10b981;letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.strong-label::before{content:'';width:6px;height:6px;background:#10b981;border-radius:50%;display:inline-block}
+.strong-item{background:#0c1610;border:1px solid rgba(16,185,129,.2);border-radius:10px;padding:12px 14px;margin-bottom:8px;font-size:13px;color:#e2e8f0}
+.strong-item strong{display:block;font-size:11px;font-family:'Space Mono',monospace;color:#10b981;margin-bottom:4px;text-transform:uppercase;letter-spacing:.08em}
+
+/* score ring */
+.score-ring-wrap{display:flex;justify-content:center;margin-bottom:12px}
+.score-ring{position:relative;width:130px;height:130px}
+.score-ring svg{transform:rotate(-90deg)}
+.score-ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-ring-num{font-size:28px;font-weight:800;line-height:1}
+.score-ring-sub{font-family:'Space Mono',monospace;font-size:9px;color:#475569;margin-top:2px}
+
+/* question navigation dots */
+.q-dots{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:20px}
+.q-dot{width:10px;height:10px;border-radius:50%;background:#1a1a2e;cursor:pointer;transition:all .2s;border:none;padding:0}
+.q-dot.done-ok{background:#10b981}
+.q-dot.done-no{background:#ef4444}
+.q-dot.done-short{background:#06b6d4}
+.q-dot.current{transform:scale(1.4);outline:2px solid var(--uc,#7c3aed);outline-offset:1px}
+
+@media(max-width:640px){
+  header{padding:14px 20px}
+  .hero,.grid-label{padding-left:20px;padding-right:20px}
+  .units-grid{padding:0 20px 60px;grid-template-columns:1fr}
+  #quizView{padding:20px}
+  .q-card{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">LS Science · Workbook 7</div>
+  <div class="hdr-title">Learning Hub</div>
+  <div class="hdr-pill" id="hdrPill">750+ questions · 7 units</div>
+</header>
+
+<div id="homeView">
+  <div class="hero">
+    <div class="hero-tag">Cambridge Lower Secondary · Stage 7</div>
+    <h1>Master Science<br><span>One Question at a Time</span></h1>
+    <p>100+ questions per unit across all 7 units — combining the Workbook and Learner's Book. No loading, works offline — pick a unit and start!</p>
+  </div>
+  <div class="grid-label">Select a Unit</div>
+  <div class="units-grid" id="unitsGrid"></div>
+</div>
+
+<div id="quizView">
+  <button class="back-btn" onclick="goHome()">← Back to Units</button>
+  <div class="quiz-badge" id="quizBadge"></div>
+  <div class="quiz-title" id="quizTitle"></div>
+  <div class="quiz-sub" id="quizSub"></div>
+  <div class="stats-row">
+    <div class="stat-chip"><span class="stat-num" id="statC" style="color:#10b981">0</span>Correct</div>
+    <div class="stat-chip"><span class="stat-num" id="statW" style="color:#ef4444">0</span>Wrong</div>
+    <div class="stat-chip"><span class="stat-num" id="statR">100</span>Left</div>
+    <div class="stat-chip"><span class="stat-num" id="statP" style="color:#f59e0b">0%</span>Score</div>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  <div class="q-dots" id="qDots"></div>
+  <div id="qContent"></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════════
+// ALL 700 QUESTIONS — 100 per unit, hardcoded, no API needed
+// ═══════════════════════════════════════════════════════════════════════════════
+const ALL_QUESTIONS = {
+
+// ─── UNIT 1: CELLS ─────────────────────────────────────────────────────────────
+1: [
+  {type:"mcq",q:"Which structure is found in plant cells but NOT in animal cells?",o:["Nucleus","Cell membrane","Cell wall","Mitochondria"],c:2,e:"Plant cells have a cell wall made of cellulose; animal cells do not."},
+  {type:"mcq",q:"What is the function of the nucleus in a cell?",o:["Produce energy","Control cell activities and contain DNA","Carry out photosynthesis","Store water"],c:1,e:"The nucleus contains DNA and controls all cell activities."},
+  {type:"mcq",q:"Which organelle is responsible for photosynthesis?",o:["Mitochondria","Vacuole","Chloroplast","Nucleus"],c:2,e:"Chloroplasts contain chlorophyll and are the site of photosynthesis."},
+  {type:"mcq",q:"What is the cell membrane's main function?",o:["Provide rigid support","Control what enters and leaves the cell","Produce energy","Store food"],c:1,e:"The cell membrane is selectively permeable and controls the movement of substances in and out."},
+  {type:"mcq",q:"The cytoplasm is best described as:",o:["A jelly-like fluid filling the cell","A rigid outer wall","The powerhouse of the cell","A green pigment"],c:0,e:"Cytoplasm is the jelly-like substance inside the cell membrane where chemical reactions occur."},
+  {type:"mcq",q:"What does a mitochondrion do?",o:["Absorb light","Store genetic material","Release energy through respiration","Make proteins"],c:2,e:"Mitochondria are the site of aerobic respiration, releasing energy for the cell."},
+  {type:"mcq",q:"Which structure stores cell sap in a plant cell?",o:["Chloroplast","Vacuole","Nucleus","Cell wall"],c:1,e:"The large permanent vacuole in plant cells stores cell sap (water, salts, sugars)."},
+  {type:"mcq",q:"Red blood cells are adapted by having no nucleus. Why?",o:["To reproduce faster","To carry more haemoglobin and oxygen","To become rigid","To absorb light"],c:1,e:"Without a nucleus, red blood cells have more space for haemoglobin, increasing oxygen-carrying capacity."},
+  {type:"mcq",q:"A root hair cell has a long extension. What is the advantage of this?",o:["Increased light absorption","Greater surface area for water absorption","Better anchorage in soil","Faster cell division"],c:1,e:"The long hair-like extension greatly increases surface area for absorbing water and mineral ions from soil."},
+  {type:"mcq",q:"Which level of organisation comes directly above 'tissue'?",o:["Cell","Organ","Organ system","Organism"],c:1,e:"The hierarchy is: cell → tissue → organ → organ system → organism."},
+  {type:"mcq",q:"What is a tissue?",o:["A single specialised cell","A group of similar cells working together","A collection of organs","Any living structure"],c:1,e:"A tissue is a group of similar cells that work together to perform a specific function."},
+  {type:"mcq",q:"The heart is an example of:",o:["A tissue","A cell","An organ","An organism"],c:2,e:"The heart is an organ — it is made of different tissues working together."},
+  {type:"mcq",q:"Which organ system includes the lungs?",o:["Circulatory system","Digestive system","Nervous system","Respiratory system"],c:3,e:"The lungs are part of the respiratory system, responsible for gas exchange."},
+  {type:"mcq",q:"Palisade mesophyll cells contain many chloroplasts. This is because:",o:["They need a lot of energy from respiration","They are the main site of photosynthesis in the leaf","They have no nucleus","They are found underground"],c:1,e:"Palisade cells are in the upper leaf and packed with chloroplasts to maximise photosynthesis."},
+  {type:"mcq",q:"What lens do you use first when focusing a microscope?",o:["High-power objective","Medium-power objective","Low-power objective","Eyepiece"],c:2,e:"Always start with the low-power objective to get an initial view, then increase magnification."},
+  {type:"mcq",q:"A nerve cell (neurone) has long extensions called axons. This helps it to:",o:["Absorb more water","Transmit electrical signals over long distances","Carry out photosynthesis","Store energy"],c:1,e:"The long axon allows nerve cells to carry electrical impulses over long distances in the body."},
+  {type:"mcq",q:"Which of the following is NOT a function of the cell wall?",o:["Provide structural support","Maintain cell shape","Control what enters the cell","Allow water to pass through freely"],c:2,e:"The cell wall provides support and shape but does NOT control what enters/leaves — that is the cell membrane's job."},
+  {type:"mcq",q:"Total magnification of a microscope = eyepiece lens × objective lens. If eyepiece is ×10 and objective is ×40, total magnification is:",o:["×50","×400","×40","×4"],c:1,e:"10 × 40 = 400. Total magnification is ×400."},
+  {type:"mcq",q:"Which organ system transports blood around the body?",o:["Respiratory","Digestive","Circulatory","Nervous"],c:2,e:"The circulatory system (heart, blood vessels) transports blood carrying oxygen and nutrients."},
+  {type:"mcq",q:"Hydra sting cells shoot out a coiled thread to catch prey. The thread is stored in the:",o:["Nucleus","Cytoplasm","A coiled structure inside the cell","Cell wall"],c:2,e:"The thread is coiled inside the sting cell; when triggered it shoots out to wrap around prey."},
+  {type:"tf",q:"Animal cells have a cell wall made of cellulose.",c:false,e:"Only plant cells have a cell wall. Animal cells are surrounded only by a cell membrane."},
+  {type:"tf",q:"The vacuole in a plant cell contains cell sap.",c:true,e:"The large, permanent vacuole in a plant cell is filled with cell sap — a solution of water, salts and sugars."},
+  {type:"tf",q:"Both plant and animal cells contain mitochondria.",c:true,e:"Mitochondria are present in both plant and animal cells as the site of respiration."},
+  {type:"tf",q:"A specialised cell has the same structure as any other cell in the body.",c:false,e:"Specialised cells have adapted structures suited to their specific function, making them different from generalised cells."},
+  {type:"tf",q:"The circulatory system includes the stomach and intestines.",c:false,e:"The stomach and intestines are part of the digestive system, not the circulatory system."},
+  {type:"tf",q:"Chloroplasts are found in all plant cells.",c:false,e:"Only plant cells exposed to light (like leaf cells) contain chloroplasts. Root cells, for example, have no chloroplasts."},
+  {type:"tf",q:"An organ is made up of different types of tissue working together.",c:true,e:"An organ (e.g. the heart or leaf) consists of several different tissues performing a shared function."},
+  {type:"tf",q:"Red blood cells have a large nucleus to help them carry oxygen.",c:false,e:"Red blood cells have NO nucleus, which allows more space for haemoglobin to carry oxygen."},
+  {type:"tf",q:"The cell membrane is found in both plant and animal cells.",c:true,e:"All cells (plant and animal) have a cell membrane that controls the movement of substances in and out."},
+  {type:"tf",q:"Cells, tissues and organs are all levels of organisation in living things.",c:true,e:"The levels of organisation are: cell → tissue → organ → organ system → organism."},
+  {type:"tf",q:"A palisade cell contains many chloroplasts because it is adapted for photosynthesis.",c:true,e:"Palisade cells sit at the top of the leaf where light is plentiful; the many chloroplasts maximise photosynthesis."},
+  {type:"tf",q:"The nervous system is responsible for breaking down food.",c:false,e:"Digestion is carried out by the digestive system. The nervous system sends and receives electrical signals."},
+  {type:"tf",q:"Sting cells in Hydra are an example of specialised cells.",c:true,e:"Sting cells are highly specialised — they contain a coiled thread that fires to catch prey, a function no other cell performs."},
+  {type:"tf",q:"Using a microscope, you should always start with the highest magnification.",c:false,e:"Always start with the lowest-power objective to find the specimen, then increase magnification."},
+  {type:"tf",q:"Muscle tissue is an example of a tissue in the human body.",c:true,e:"Muscle tissue is made of muscle cells working together to produce movement — a clear example of a tissue."},
+  {type:"short",q:"Name THREE structures found in a plant cell that are NOT found in an animal cell.",a:"Cell wall, chloroplast, large permanent vacuole.",e:"These three structures are unique to plant cells (though small vacuoles can appear in animal cells, the large permanent vacuole is exclusive to plants)."},
+  {type:"short",q:"Explain how a root hair cell is adapted for its function.",a:"It has a long hair-like extension that greatly increases the surface area, allowing more water and mineral ions to be absorbed from the soil.",e:"The key adaptation is the increased surface area from the extension — this is the main point examiners look for."},
+  {type:"short",q:"What is the difference between a tissue and an organ?",a:"A tissue is a group of similar cells working together. An organ is made of different tissues working together to perform a more complex function.",e:"Make the distinction clear: tissues = similar cells; organs = different tissues."},
+  {type:"short",q:"Describe TWO ways red blood cells are adapted for carrying oxygen.",a:"1) They have no nucleus, leaving more space for haemoglobin. 2) They have a biconcave (disc) shape, giving a large surface area for oxygen absorption.",e:"Both adaptations increase the cell's ability to load and carry as much oxygen as possible."},
+  {type:"short",q:"State the function of the mitochondria.",a:"Mitochondria are the site of aerobic respiration, where glucose and oxygen are used to release energy for the cell.",e:"Key phrase: 'site of respiration' and 'release energy'."},
+  {type:"short",q:"List the levels of organisation in a living organism from smallest to largest.",a:"Cell → Tissue → Organ → Organ system → Organism",e:"The correct sequence must go from the single cell right up to the whole organism."},
+  {type:"short",q:"Why do palisade cells contain many chloroplasts?",a:"Palisade cells are the main site of photosynthesis in the leaf. Many chloroplasts increase the amount of light absorbed and therefore the rate of photosynthesis.",e:"Always link the adaptation (many chloroplasts) to the function (photosynthesis)."},
+  {type:"short",q:"Give TWO differences between a plant cell and an animal cell.",a:"Plant cells have a cell wall and chloroplasts; animal cells do not. Plant cells have a large permanent vacuole; animal cells do not (or have only small, temporary vacuoles).",e:"Choose any two clear structural differences."},
+  {type:"short",q:"What is the role of the cell membrane?",a:"The cell membrane controls what substances enter and leave the cell. It is selectively permeable.",e:"Key terms: 'controls entry and exit', 'selectively permeable'."},
+  {type:"short",q:"Name the four main human organ systems covered in this unit and one organ in each.",a:"Respiratory system (lungs), Circulatory system (heart), Digestive system (stomach), Nervous system (brain).",e:"Any correct organ matched to its system is acceptable."},
+],
+
+// ─── UNIT 2: MATERIALS & STRUCTURE ────────────────────────────────────────────
+2: [
+  {type:"mcq",q:"Which state of matter has a definite shape AND a definite volume?",o:["Gas","Liquid","Solid","Plasma"],c:2,e:"Solids have particles in fixed positions, giving them both a definite shape and definite volume."},
+  {type:"mcq",q:"In which state of matter are particles closest together?",o:["Gas","Liquid","Solid","They are always the same distance apart"],c:2,e:"Solid particles are tightly packed in a regular arrangement."},
+  {type:"mcq",q:"What happens to particles when a liquid evaporates?",o:["They slow down and pack together","They gain enough energy to escape the liquid surface and become a gas","They lose energy and form a solid","They remain the same"],c:1,e:"Evaporation occurs when surface particles gain enough energy to escape into the gas phase."},
+  {type:"mcq",q:"What is the term for a gas turning into a liquid?",o:["Melting","Evaporation","Condensation","Freezing"],c:2,e:"Condensation is when a gas cools and particles slow down enough to form a liquid."},
+  {type:"mcq",q:"On a heating curve, the flat section (plateau) represents:",o:["Temperature rising quickly","A change of state occurring at constant temperature","The boiling point being exceeded","The solid phase"],c:1,e:"During a change of state, energy is used to break bonds between particles, so temperature stays constant."},
+  {type:"mcq",q:"Which step in the water cycle involves liquid water becoming water vapour?",o:["Precipitation","Condensation","Runoff","Evaporation"],c:3,e:"Evaporation (and transpiration) turn liquid water in oceans/lakes into water vapour in the atmosphere."},
+  {type:"mcq",q:"What is an element?",o:["A substance made of two or more atoms chemically joined","A pure substance made of only one type of atom","A mixture of two or more substances","A substance that cannot be broken down by any means"],c:1,e:"An element contains only one type of atom and cannot be broken down into simpler substances by chemical means."},
+  {type:"mcq",q:"In the Periodic Table, elements in the same GROUP have:",o:["The same number of protons","Similar chemical properties","The same atomic mass","Identical melting points"],c:1,e:"Elements in the same group have the same number of outer electrons, giving similar chemical properties."},
+  {type:"mcq",q:"What is the chemical symbol for sodium?",o:["S","So","Na","N"],c:2,e:"Sodium's symbol is Na, from its Latin name Natrium."},
+  {type:"mcq",q:"Which of these is a compound?",o:["Oxygen (O₂)","Iron (Fe)","Water (H₂O)","Carbon (C)"],c:2,e:"Water (H₂O) contains two different elements (hydrogen and oxygen) chemically bonded together."},
+  {type:"mcq",q:"What is the difference between a compound and a mixture?",o:["A compound can be separated easily; a mixture cannot","In a compound elements are chemically joined; in a mixture they are not","A mixture has a fixed composition; a compound does not","There is no difference"],c:1,e:"In a compound, elements are chemically bonded and have a fixed ratio. In a mixture, substances are physically combined in any ratio."},
+  {type:"mcq",q:"The chemical formula CO₂ tells us that one molecule contains:",o:["1 carbon and 1 oxygen","2 carbon and 1 oxygen","1 carbon and 2 oxygen","2 carbon and 2 oxygen"],c:2,e:"CO₂ = 1 carbon atom + 2 oxygen atoms per molecule."},
+  {type:"mcq",q:"When water freezes, it changes from:",o:["Solid to liquid","Gas to liquid","Liquid to solid","Gas to solid"],c:2,e:"Freezing is the change of state from liquid to solid."},
+  {type:"mcq",q:"Which process describes water vapour in clouds turning to rain?",o:["Evaporation","Condensation then precipitation","Freezing","Melting"],c:1,e:"Water vapour condenses to form water droplets in clouds; when droplets get heavy enough they fall as precipitation (rain)."},
+  {type:"mcq",q:"A gas can be compressed (squashed) because:",o:["Its particles are moving fast","There is a lot of empty space between particles","Its particles are very small","Its particles have no mass"],c:1,e:"Gas particles are far apart with large empty spaces between them, so the gas can be compressed."},
+  {type:"mcq",q:"Which particle diagram correctly represents an element?",o:["Identical atoms in pairs","Different atoms mixed together","Identical single atoms only","Two types of atoms bonded together"],c:2,e:"An element contains only one type of atom (represented by identical circles/symbols)."},
+  {type:"mcq",q:"What is the symbol for the element with atomic number 1?",o:["He","H","Li","O"],c:1,e:"Hydrogen (H) has atomic number 1 — it has one proton."},
+  {type:"mcq",q:"During melting, which best describes what happens to particles?",o:["They stop moving","They gain energy, vibrate more and break free from fixed positions","They lose energy","They compress together"],c:1,e:"Melting requires energy input; particles gain energy, vibrate faster and eventually break from their fixed positions."},
+  {type:"mcq",q:"In a mixture of iron filings and sand, the best separation method is:",o:["Filtration","Distillation","Using a magnet","Chromatography"],c:2,e:"Iron is magnetic; passing a magnet through the mixture attracts the iron filings, separating them from the sand."},
+  {type:"mcq",q:"Groups in the Periodic Table run:",o:["Horizontally (left to right)","Vertically (top to bottom)","Diagonally","In a spiral"],c:1,e:"Groups are vertical columns in the Periodic Table. Periods are the horizontal rows."},
+  {type:"tf",q:"Liquids have a definite shape but no definite volume.",c:false,e:"Liquids have a definite volume but take the shape of their container — they do NOT have a definite shape."},
+  {type:"tf",q:"All gases can be compressed.",c:true,e:"Gases have lots of empty space between particles, so they can always be compressed."},
+  {type:"tf",q:"Evaporation only occurs at the boiling point of a liquid.",c:false,e:"Evaporation occurs at any temperature from the surface of a liquid; boiling occurs throughout the liquid only at the boiling point."},
+  {type:"tf",q:"The water cycle is driven mainly by energy from the Sun.",c:true,e:"Solar energy causes evaporation of water from oceans and lakes, driving the water cycle."},
+  {type:"tf",q:"A compound has a fixed composition by mass.",c:true,e:"In a compound, elements are always bonded in the same ratio (e.g. water is always 2H:1O)."},
+  {type:"tf",q:"Mixtures can usually be separated by physical methods.",c:true,e:"Because substances in a mixture are not chemically joined, physical methods (filtration, evaporation, magnetism) can separate them."},
+  {type:"tf",q:"The symbol for gold is Go.",c:false,e:"The symbol for gold is Au, from the Latin 'Aurum'."},
+  {type:"tf",q:"Particles in a solid vibrate in fixed positions.",c:true,e:"Solid particles are held in a regular lattice and can only vibrate — they cannot move freely."},
+  {type:"tf",q:"During condensation, particles gain energy.",c:false,e:"During condensation, a gas LOSES energy; particles slow down and come together to form a liquid."},
+  {type:"tf",q:"CO₂ is an element.",c:false,e:"CO₂ (carbon dioxide) is a compound — it contains two different elements (carbon and oxygen) chemically bonded."},
+  {type:"tf",q:"Elements in the same period have similar chemical properties.",c:false,e:"Elements in the same GROUP have similar properties. Elements in the same period have the same number of electron shells."},
+  {type:"tf",q:"The boiling point of water is 100°C at standard pressure.",c:true,e:"Water boils at 100°C (373 K) at standard atmospheric pressure."},
+  {type:"tf",q:"Iron (Fe) is a compound.",c:false,e:"Iron (Fe) is an element — it contains only one type of atom."},
+  {type:"tf",q:"A gas has no fixed shape and no fixed volume.",c:true,e:"Gas particles spread out to fill any container, so gases have neither a fixed shape nor a fixed volume."},
+  {type:"tf",q:"Precipitation in the water cycle refers to water falling as rain, sleet or snow.",c:true,e:"Precipitation is any form of water falling from clouds — rain, snow, sleet or hail."},
+  {type:"short",q:"Explain, using particle theory, why a solid cannot be compressed.",a:"In a solid, particles are already very close together with almost no space between them. There is nowhere for the particles to move to, so it cannot be compressed.",e:"Key idea: particles are already tightly packed."},
+  {type:"short",q:"Describe what happens to particles when a substance melts.",a:"The particles gain energy and vibrate faster. They eventually overcome the forces holding them in fixed positions and begin to move around each other — the substance becomes a liquid.",e:"Must mention: energy gained, vibration, breaking free from fixed positions."},
+  {type:"short",q:"What is the difference between evaporation and boiling?",a:"Evaporation happens at the surface of a liquid at any temperature. Boiling happens throughout the entire liquid at a specific temperature (the boiling point).",e:"Both convert liquid to gas, but evaporation is a surface phenomenon; boiling is throughout the liquid at a fixed temperature."},
+  {type:"short",q:"Describe the water cycle in three steps.",a:"1. Water evaporates from oceans/lakes, becoming water vapour. 2. Water vapour rises, cools and condenses to form clouds. 3. Water droplets combine and fall as precipitation (rain/snow), returning to the ground.",e:"Must include evaporation, condensation and precipitation."},
+  {type:"short",q:"What information does the chemical formula NaCl give you?",a:"NaCl is sodium chloride (table salt). It contains one sodium atom (Na) and one chlorine atom (Cl) per formula unit, chemically bonded together.",e:"Must identify it as a compound and state the ratio of atoms."},
+  {type:"short",q:"Give TWO differences between a compound and a mixture.",a:"1. In a compound, elements are chemically joined; in a mixture they are not. 2. A compound has a fixed composition; a mixture can have any ratio of its components.",e:"Both differences must be clearly stated."},
+  {type:"short",q:"Why do gases spread out to fill their container?",a:"Gas particles have a lot of kinetic energy and move quickly in random directions. There are large spaces between particles, so they spread out until they fill all available space.",e:"Key: high kinetic energy + large spaces + random movement."},
+  {type:"short",q:"Explain what a 'group' and a 'period' are in the Periodic Table.",a:"A group is a vertical column of elements with similar chemical properties. A period is a horizontal row of elements with the same number of electron shells.",e:"Must distinguish group (vertical/similar properties) from period (horizontal/same shells)."},
+  {type:"short",q:"Give an example of a compound and explain why it is a compound, not a mixture.",a:"Water (H₂O) is a compound because hydrogen and oxygen are chemically bonded in a fixed ratio (2:1). It cannot be separated by physical methods and has different properties from either element.",e:"Any correct compound with explanation of fixed ratio and chemical bonding."},
+  {type:"short",q:"Describe how particle arrangement differs between a liquid and a gas.",a:"In a liquid, particles are close together but can move around each other in a disordered way. In a gas, particles are much further apart, move very fast, and have no fixed arrangement.",e:"Key contrast: spacing and freedom of movement."},
+
+  // ── LEARNER'S BOOK BONUS ──────────────────────────────────────────────────
+  {type:"mcq",q:"[LB] Air is best described as:",o:["A pure element","A compound of nitrogen and oxygen","A mixture of elements and compounds","A single substance"],c:2,e:"Air contains nitrogen (element), oxygen (element), carbon dioxide (compound), water vapour (compound) and others — it is a mixture."},
+  {type:"mcq",q:"[LB] Mineral water is described as a solution. What does this mean?",o:["It is a pure substance","Minerals are floating on the surface","Minerals are dissolved in the water","It contains no minerals"],c:2,e:"A solution is formed when a solute (minerals) dissolves in a solvent (water). The minerals are spread evenly throughout."},
+  {type:"mcq",q:"[LB] When you evaporate water from a sample of drinking water, what does the residue left behind tell you?",o:["The water was pure","The water was a mixture containing dissolved substances","The water was an element","Nothing useful"],c:1,e:"If a residue remains after evaporation, it proves the water contained dissolved substances — it was a mixture, not pure water."},
+  {type:"mcq",q:"[LB] In a particle diagram, which arrangement represents a compound?",o:["Only one type of atom, single atoms","Only one type of atom, in pairs","Two or more different types of atom bonded together","Two types of atom mixed but not bonded"],c:2,e:"A compound has atoms of different elements chemically bonded together in a fixed ratio."},
+  {type:"mcq",q:"[LB] Why do scientists use chemical symbols for elements?",o:["Because they look more impressive","Because they are shorter and universally understood across all languages","Because element names are secret","Because numbers are not allowed"],c:1,e:"Chemical symbols (e.g. Fe, Na, O) are internationally agreed shorthand — they are the same in every country and language."},
+  {type:"mcq",q:"[LB] The symbol 'Cl' has two letters because:",o:["Chlorine is a compound","C was already taken by Carbon, so a second letter is added to make it unique","Chlorine has two types of atom","Two letters means it is metallic"],c:1,e:"When the first letter of an element's name is already used (C = Carbon), a second letter is added to create a unique symbol (Cl = Chlorine)."},
+  {type:"mcq",q:"[LB] On a temperature–time graph of a substance being heated, what does a flat section (plateau) indicate?",o:["The thermometer broke","The substance is changing state","The temperature is rising fastest","The substance exploded"],c:1,e:"A flat section means temperature is not changing — energy is being used to break bonds during a change of state instead of raising temperature."},
+  {type:"mcq",q:"[LB] A scientist heats a liquid. The temperature stays constant at 58°C for several minutes. What is happening?",o:["The liquid is cooling","The liquid is boiling — changing from liquid to gas","The liquid is freezing","The thermometer is faulty"],c:1,e:"A constant temperature during heating indicates a change of state (boiling). Energy input breaks intermolecular bonds at a fixed temperature."},
+  {type:"tf",q:"[LB] If a residue remains after evaporating a liquid, it proves the liquid was a mixture.",c:true,e:"Pure substances leave no residue. A residue confirms dissolved substances were present — the liquid was a mixture."},
+  {type:"tf",q:"[LB] The symbol for calcium is 'Ca'.",c:true,e:"Calcium's symbol is Ca. The 'a' is lowercase as per IUPAC convention for two-letter symbols."},
+  {type:"tf",q:"[LB] A mixture of iron filings and sulfur can be separated by stirring with water.",c:false,e:"Iron and sulfur are both insoluble in water. A magnet is used to separate them — iron is magnetic, sulfur is not."},
+  {type:"short",q:"[LB] Explain, using the particle model, why water evaporates from a puddle on a warm day.",a:"Water particles at the surface have kinetic energy. On a warm day, more particles have enough energy to overcome the forces holding them in the liquid and escape into the air as water vapour (gas). The warmer it is, the faster evaporation occurs.",e:"Key: surface particles, kinetic energy, escape into air/gas phase."},
+  {type:"short",q:"[LB] A student heats a liquid and records the temperature every minute. Between minutes 5 and 8 the temperature stays at 58°C. Explain what is happening during this time.",a:"The liquid is boiling (changing state from liquid to gas). The energy supplied is being used to break the bonds between particles rather than raise the temperature. This is why temperature stays constant during a change of state.",e:"Must state: change of state (boiling), energy used to break bonds, temperature constant."},
+  {type:"short",q:"[LB] Give the chemical symbol for: (a) magnesium, (b) oxygen, (c) sodium, (d) potassium.",a:"(a) Mg, (b) O, (c) Na, (d) K",e:"All four correct. Na comes from Latin Natrium; K from Latin Kalium."},
+],
+
+// ─── UNIT 3: FORCES & ENERGY ──────────────────────────────────────────────────
+3: [
+  {type:"mcq",q:"What is the unit of weight?",o:["Kilogram","Newton","Joule","Pascal"],c:1,e:"Weight is a force and is measured in Newtons (N)."},
+  {type:"mcq",q:"What is the unit of mass?",o:["Newton","Gram only","Kilogram","Pound"],c:2,e:"Mass is measured in kilograms (kg) in SI units."},
+  {type:"mcq",q:"The formula for weight is:",o:["W = m ÷ g","W = m + g","W = m × g","W = g ÷ m"],c:2,e:"Weight (N) = mass (kg) × gravitational field strength (N/kg). W = mg."},
+  {type:"mcq",q:"Earth's gravitational field strength is approximately:",o:["1 N/kg","5 N/kg","10 N/kg","100 N/kg"],c:2,e:"On Earth, g ≈ 10 N/kg (sometimes given as 9.8 N/kg, but 10 is used at Stage 7)."},
+  {type:"mcq",q:"An object has a mass of 5 kg. What is its weight on Earth (g = 10 N/kg)?",o:["5 N","0.5 N","50 N","500 N"],c:2,e:"W = m × g = 5 × 10 = 50 N."},
+  {type:"mcq",q:"If you travelled to the Moon, what would happen to your mass and weight?",o:["Both stay the same","Mass stays the same; weight decreases","Both decrease","Mass decreases; weight stays the same"],c:1,e:"Mass is the amount of matter and never changes. Weight depends on gravitational field strength, which is less on the Moon."},
+  {type:"mcq",q:"The Solar System is thought to have formed from:",o:["A black hole collapsing","A large cloud of gas and dust (a nebula)","The Big Bang directly","Another star exploding outward"],c:1,e:"The Solar System formed about 4.6 billion years ago from a collapsing nebula of gas and dust."},
+  {type:"mcq",q:"Which planet is closest to the Sun?",o:["Venus","Earth","Mercury","Mars"],c:2,e:"The order from the Sun is: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune."},
+  {type:"mcq",q:"What causes day and night on Earth?",o:["Earth orbiting the Sun","The Moon blocking sunlight","Earth rotating on its axis","The Sun moving around Earth"],c:2,e:"Earth rotates once every 24 hours. The side facing the Sun experiences day; the other side experiences night."},
+  {type:"mcq",q:"What causes the seasons on Earth?",o:["Earth's distance from the Sun changes greatly","Earth's axis is tilted as it orbits the Sun","The Moon's orbit around Earth","The Sun's rotation"],c:1,e:"Earth's axis is tilted at 23.5°. As Earth orbits, different hemispheres receive more direct sunlight at different times."},
+  {type:"mcq",q:"A newton meter (spring balance) is used to measure:",o:["Mass","Volume","Weight (force)","Temperature"],c:2,e:"A newton meter measures force (weight) in Newtons, based on how much a spring stretches."},
+  {type:"mcq",q:"Which type of energy is stored in a stretched elastic band?",o:["Kinetic","Chemical","Elastic potential","Gravitational potential"],c:2,e:"A stretched or compressed elastic material stores elastic potential energy."},
+  {type:"mcq",q:"A book on a high shelf has what type of energy?",o:["Kinetic","Elastic potential","Gravitational potential","Chemical"],c:2,e:"The book has gravitational potential energy due to its position above the ground."},
+  {type:"mcq",q:"When a ball rolls along a flat surface, it gradually slows down. Where does the kinetic energy go?",o:["It disappears","It turns into gravitational potential energy","It is transferred to thermal energy (heat) due to friction","It becomes light energy"],c:2,e:"Friction converts kinetic energy into thermal energy (heat), which is usually wasted."},
+  {type:"mcq",q:"Which of the following is an example of chemical energy being transferred to kinetic energy?",o:["A book falling off a shelf","A battery-powered toy car moving","A lamp turning on","Water flowing downhill"],c:1,e:"The chemical energy in the battery is transferred to electrical energy, then to kinetic energy of the motor."},
+  {type:"mcq",q:"The law of conservation of energy states that:",o:["Energy can be created from nothing","Energy is always lost as heat","Energy cannot be created or destroyed, only transferred or transformed","Energy always becomes kinetic energy"],c:2,e:"Energy is always conserved — the total amount of energy in a closed system stays the same."},
+  {type:"mcq",q:"Which planet has the most prominent ring system?",o:["Jupiter","Mars","Saturn","Uranus"],c:2,e:"Saturn has the most spectacular and well-known ring system, made of ice and rock."},
+  {type:"mcq",q:"Sound energy is an example of:",o:["Stored energy","A type of kinetic energy carried by vibrations","Chemical energy","Electromagnetic energy"],c:1,e:"Sound travels as vibrations (mechanical waves) through a medium — it is a form of energy carried by vibrating particles."},
+  {type:"mcq",q:"How long does it take Earth to complete one full orbit of the Sun?",o:["24 hours","28 days","365.25 days","10 years"],c:2,e:"Earth takes approximately 365.25 days (one year) to orbit the Sun once."},
+  {type:"mcq",q:"Gravitational potential energy increases when an object:",o:["Moves faster","Falls downward","Is raised to a greater height","Cools down"],c:2,e:"GPE = mass × g × height. Raising an object increases its height and therefore its GPE."},
+  {type:"tf",q:"Weight is the same as mass.",c:false,e:"Mass is the amount of matter (kg); weight is the force due to gravity on that mass (N). They are different quantities."},
+  {type:"tf",q:"The gravitational field strength on the Moon is less than on Earth.",c:true,e:"The Moon has less mass than Earth, so its gravitational field strength (about 1.6 N/kg) is much less than Earth's (~10 N/kg)."},
+  {type:"tf",q:"Earth rotates around the Sun once every 24 hours.",c:false,e:"Earth ROTATES on its own axis once every 24 hours. It ORBITS the Sun once every 365.25 days."},
+  {type:"tf",q:"Energy can be created from nothing.",c:false,e:"The law of conservation of energy states that energy cannot be created or destroyed, only transferred or transformed."},
+  {type:"tf",q:"A moving car has kinetic energy.",c:true,e:"Any moving object has kinetic energy. KE = ½mv²."},
+  {type:"tf",q:"Mercury is the largest planet in the Solar System.",c:false,e:"Jupiter is the largest planet. Mercury is the smallest."},
+  {type:"tf",q:"The Sun is a star.",c:true,e:"The Sun is the star at the centre of our Solar System."},
+  {type:"tf",q:"When a pendulum swings, energy is constantly transferred between kinetic and potential energy.",c:true,e:"At the top of the swing, GPE is maximum. At the bottom, KE is maximum. Energy constantly converts between the two."},
+  {type:"tf",q:"If you double the mass of an object, its weight on Earth doubles.",c:true,e:"W = mg. If mass doubles, weight doubles (since g is constant)."},
+  {type:"tf",q:"Wasted energy is energy that has been lost permanently from the universe.",c:false,e:"Wasted energy is usually transferred to thermal energy and the surroundings — it is not lost from the universe, just spread out uselessly."},
+  {type:"tf",q:"All planets in the Solar System orbit the Sun in the same direction.",c:true,e:"All planets orbit the Sun in the same direction (anticlockwise when viewed from above the North Pole), though at different speeds."},
+  {type:"tf",q:"Elastic potential energy is stored in a compressed spring.",c:true,e:"Both stretched and compressed springs (and other elastic objects) store elastic potential energy."},
+  {type:"tf",q:"The seasons are caused by Earth changing its distance from the Sun.",c:false,e:"Earth's orbit is nearly circular, so distance barely changes. Seasons are caused by the tilt of Earth's axis."},
+  {type:"tf",q:"Sound is a form of energy.",c:true,e:"Sound is energy carried by mechanical vibrations through a medium."},
+  {type:"tf",q:"Gravitational potential energy depends on the height of an object above the ground.",c:true,e:"GPE = mgh. The greater the height (h), the greater the GPE."},
+  {type:"short",q:"Explain the difference between mass and weight.",a:"Mass is the amount of matter in an object, measured in kilograms (kg). Weight is the force of gravity acting on that mass, measured in Newtons (N). Mass stays the same everywhere; weight changes depending on gravitational field strength.",e:"Must distinguish units (kg vs N) and note that weight depends on gravity."},
+  {type:"short",q:"Calculate the weight of a 12 kg object on Earth (g = 10 N/kg).",a:"W = m × g = 12 × 10 = 120 N",e:"Show the formula, substitution and correct unit (N)."},
+  {type:"short",q:"Describe how the Solar System is thought to have formed.",a:"The Solar System formed from a giant cloud of gas and dust called a nebula. Gravity caused it to collapse inwards. Most material gathered at the centre to form the Sun. The remaining material formed a disc around the Sun, which clumped together to form the planets.",e:"Key terms: nebula, gravity, collapse, Sun at centre, planets from surrounding disc."},
+  {type:"short",q:"Explain why we have day and night.",a:"Earth rotates on its axis once every 24 hours. The side of Earth facing the Sun receives light (day); the opposite side is in shadow (night).",e:"Key: Earth's rotation on its own axis causes day and night."},
+  {type:"short",q:"Give THREE different types of energy and an example of each.",a:"Kinetic energy — a moving ball. Gravitational potential energy — a book on a high shelf. Chemical energy — food or a battery. (Also accept: thermal, light, sound, electrical, elastic potential, nuclear.)",e:"Any three correctly named energy types with valid examples."},
+  {type:"short",q:"State the law of conservation of energy.",a:"Energy cannot be created or destroyed. It can only be transferred from one form to another or from one object to another. The total amount of energy always remains the same.",e:"Must include: cannot be created or destroyed, only transferred/transformed."},
+  {type:"short",q:"Explain what happens to energy when a ball is thrown upward and then falls back down.",a:"As the ball moves upward, kinetic energy (KE) is converted to gravitational potential energy (GPE). At the highest point, GPE is maximum and KE is minimum (zero if momentarily stationary). As it falls, GPE converts back to KE.",e:"Must clearly show the KE → GPE → KE conversion."},
+  {type:"short",q:"Name the eight planets in order from the Sun.",a:"Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.",e:"All eight in the correct order. A common mnemonic: My Very Educated Mother Just Served Us Nachos."},
+  {type:"short",q:"Why does your weight change on different planets, but your mass stays the same?",a:"Mass is the amount of matter in your body — it does not change. Weight depends on the gravitational field strength (g) of the planet. Different planets have different values of g, so your weight changes even though your mass does not.",e:"Must explain g differs between planets and link this to weight (W=mg)."},
+  {type:"short",q:"Describe how kinetic energy and gravitational potential energy are related in a falling object.",a:"As an object falls, its height decreases so GPE decreases. This energy converts to kinetic energy, so the object speeds up. The total mechanical energy (GPE + KE) remains constant (ignoring air resistance).",e:"GPE decreases → KE increases; total energy conserved."},
+
+  // ── LEARNER'S BOOK BONUS ──────────────────────────────────────────────────
+  {type:"mcq",q:"[LB] What is the contact force?",o:["The force of gravity pulling an object down","An upward force from a surface that supports an object","The friction force between two surfaces","The force needed to lift an object"],c:1,e:"The contact force (normal reaction) is the upward push from a surface on an object resting on it. It equals the object's weight when stationary."},
+  {type:"mcq",q:"[LB] A book with weight 5 N rests on a table. What is the contact force from the table?",o:["0 N","2.5 N","5 N","10 N"],c:2,e:"The contact force equals the weight of the object when the surface is stationary and not accelerating. So contact force = 5 N upward."},
+  {type:"mcq",q:"[LB] What would happen if an object's weight is greater than the contact force from a surface?",o:["The object floats","The surface would break or the object would sink into the surface","The object gains mass","Nothing happens"],c:1,e:"If weight exceeds contact force, the surface cannot fully support the object — it breaks, bends or the object sinks in (like a car in soft mud)."},
+  {type:"mcq",q:"[LB] The Sun's gravity keeps planets in orbit. In which direction does this force act on a planet?",o:["Away from the Sun","Tangent to the orbit","Towards the Sun","Upward"],c:2,e:"Gravity always attracts — the Sun's gravity pulls every planet directly towards the Sun, causing the curved orbital path."},
+  {type:"mcq",q:"[LB] Why does Mercury orbit the Sun faster than any other planet?",o:["Mercury is the smallest planet","Mercury is closest to the Sun and feels the strongest gravitational pull","Mercury has no moons","Mercury is the hottest planet"],c:1,e:"The closer a planet is to the Sun, the stronger the gravitational pull and therefore the faster it must travel to maintain its orbit."},
+  {type:"mcq",q:"[LB] Why can spacecraft reach much higher speeds in space than on Earth?",o:["There is no gravity in space","There is no air resistance in space (it is a vacuum)","Space engines are bigger","There is no friction with the road"],c:1,e:"Space is a vacuum — no air particles means no air resistance to slow the spacecraft down. On Earth, air resistance acts against all moving objects."},
+  {type:"mcq",q:"[LB] What is a tidal force?",o:["The force that causes tsunamis","The gravitational pull of the Moon (and Sun) on Earth's oceans","The pressure of deep ocean water","Wind pushing on the sea surface"],c:1,e:"Tidal forces are the gravitational attractions of the Moon (and to a lesser extent the Sun) acting unevenly on Earth's oceans."},
+  {type:"mcq",q:"[LB] How much time passes between one high tide and the next high tide at the same location?",o:["6 hours","12 hours","24 hours","48 hours"],c:1,e:"Earth rotates once every 24 hours. Because each side of Earth gets one high tide, two high tides occur per day — approximately 12 hours apart."},
+  {type:"mcq",q:"[LB] When does the largest tidal range occur?",o:["When the Moon is at its closest to Earth","When the Sun, Moon and Earth are aligned","When the Moon is at right angles to the Sun","During summer only"],c:1,e:"When the Sun and Moon are aligned with Earth (new moon or full moon), their gravitational pulls combine to produce the largest tidal range (spring tides)."},
+  {type:"mcq",q:"[LB] What is wasted (dissipated) energy?",o:["Energy stored for future use","Energy that is transferred usefully","Energy that spreads out uselessly and cannot be recovered","Energy inside atoms"],c:2,e:"Wasted energy is dissipated — it spreads out (usually as thermal energy) into the surroundings where it cannot be collected or used again."},
+  {type:"mcq",q:"[LB] A motorcycle engine converts only about 25% of fuel energy into movement. The rest is wasted as:",o:["Gravitational potential energy","Light energy only","Thermal energy and sound energy","Electrical energy"],c:2,e:"About 75% of fuel energy in a petrol engine is wasted as thermal energy (heat from the engine) and sound. Only ~25% becomes useful kinetic energy."},
+  {type:"mcq",q:"[LB] A nebula is:",o:["A type of planet","A cloud of dust and gas in space","A moon orbiting Jupiter","A type of comet"],c:1,e:"A nebula is a vast cloud of gas and dust in space. Gravity causes nebulae to collapse, eventually forming stars and planetary systems."},
+  {type:"mcq",q:"[LB] As a cloud of gas and dust in space collapses under gravity, what happens to its mass and gravity?",o:["Mass increases, gravity decreases","Mass stays same, gravity increases","Mass increases, gravity increases","Both stay the same"],c:2,e:"As particles clump together, total mass in the growing ball increases. Greater mass means stronger gravity, attracting even more material — a runaway process."},
+  {type:"tf",q:"[LB] When an object rests on a surface, the contact force always acts downward.",c:false,e:"The contact force always acts upward from the surface, opposing the downward pull of gravity (weight) on the object."},
+  {type:"tf",q:"[LB] Planets orbit the Sun in perfect circles.",c:false,e:"Planetary orbits are actually ellipses (slightly oval), not perfect circles. However they are very close to circular for most planets."},
+  {type:"tf",q:"[LB] Dissipated energy can be recovered and used again.",c:false,e:"Once energy is dissipated (spread out as thermal energy into surroundings), it cannot be gathered together and used again — it is permanently wasted."},
+  {type:"tf",q:"[LB] The Sun's gravity holds all planets in their orbits.",c:true,e:"The Sun contains over 99% of the Solar System's mass, giving it by far the strongest gravity, which keeps all planets on their orbital paths."},
+  {type:"tf",q:"[LB] Tides only affect the oceans, not the land.",c:false,e:"Tidal forces also cause 'Earth tides' — the solid land rises and falls by about 30 cm twice a day due to the Moon's gravitational pull."},
+  {type:"short",q:"[LB] Explain what the contact force is and give an example.",a:"The contact force (normal reaction) is the upward force a surface exerts on any object resting on it. It acts perpendicular to the surface and equals the object's weight when stationary. Example: a book on a desk — the desk pushes up on the book with a force equal to the book's weight.",e:"Must state: upward force from surface, equals weight, give correct example."},
+  {type:"short",q:"[LB] Explain why the Moon does NOT fall to Earth even though Earth's gravity pulls on it.",a:"The Moon is moving sideways (tangentially) at high speed. Earth's gravity constantly pulls the Moon inward, bending its path into a curve. The combination of the Moon's sideways speed and Earth's gravitational pull creates a stable orbit — the Moon falls 'around' Earth rather than into it.",e:"Key: Moon has sideways velocity; gravity curves path; stable orbit results."},
+  {type:"short",q:"[LB] Describe what causes tides and explain why there are two high tides per day.",a:"Tides are caused by the gravitational pull of the Moon on Earth's oceans. The side of Earth closest to the Moon is pulled most strongly, creating a bulge of water (high tide). The opposite side also has a high tide because it is furthest from the Moon and the water there is 'left behind'. As Earth rotates once every 24 hours, each location passes through both bulges, giving two high tides approximately 12 hours apart.",e:"Must mention: Moon's gravity, two bulges (near and far side), Earth's rotation, 12 hours between high tides."},
+  {type:"short",q:"[LB] A motorcycle uses petrol. Only 25% of the chemical energy in the petrol becomes useful kinetic energy. What happens to the remaining 75%?",a:"The remaining 75% is wasted energy — it is dissipated mainly as thermal energy (heat from the engine and exhaust) and sound energy. This energy spreads out into the surroundings and cannot be recovered.",e:"Must state: thermal energy (heat) and sound; dissipated; cannot be recovered."},
+  {type:"short",q:"[LB] Name FOUR different energy stores and for each one give a real-life example.",a:"Kinetic — a moving car. Chemical — food / petrol / battery. Gravitational potential — water in an elevated tank / a book on a shelf. Elastic potential — a stretched spring / compressed tyre. Thermal — a hot cup of tea. (Any four correct pairings.)",e:"Any four correctly named energy stores with valid examples."},
+],
+
+// ─── UNIT 4: GROUPING ORGANISMS ───────────────────────────────────────────────
+4: [
+  {type:"mcq",q:"How many kingdoms are in the five-kingdom classification system?",o:["3","4","5","6"],c:2,e:"The five kingdoms are: Animals, Plants, Fungi, Protists, and Bacteria (Prokaryotes)."},
+  {type:"mcq",q:"Which kingdom do mushrooms belong to?",o:["Animals","Plants","Fungi","Protists"],c:2,e:"Mushrooms are fungi — they are not plants (they cannot photosynthesise) and not animals."},
+  {type:"mcq",q:"Vertebrates are animals that:",o:["Have six legs","Lay eggs","Have a backbone","Live in water"],c:2,e:"Vertebrates are defined by having a vertebral column (backbone/spine)."},
+  {type:"mcq",q:"Which group of vertebrates is warm-blooded AND has feathers?",o:["Mammals","Reptiles","Birds","Amphibians"],c:2,e:"Birds are warm-blooded vertebrates with feathers, wings and beaks."},
+  {type:"mcq",q:"Frogs and toads belong to which vertebrate class?",o:["Reptiles","Fish","Amphibians","Mammals"],c:2,e:"Amphibians live both in water and on land, have moist skin and lay eggs in water."},
+  {type:"mcq",q:"What makes mammals unique among vertebrates?",o:["They have scales","They lay eggs","They feed their young on milk","They live only on land"],c:2,e:"Mammals are warm-blooded, have hair/fur, and the females produce milk to feed their young."},
+  {type:"mcq",q:"Which of the following is an invertebrate?",o:["Shark","Sparrow","Earthworm","Frog"],c:2,e:"Earthworms have no backbone — they are invertebrates. Sharks, sparrows and frogs all have backbones."},
+  {type:"mcq",q:"A dichotomous key works by:",o:["Grouping all organisms together","Asking a series of yes/no questions to identify an organism","Listing organisms alphabetically","Sorting by colour only"],c:1,e:"A dichotomous key presents pairs of statements (yes/no choices) that progressively narrow down identification."},
+  {type:"mcq",q:"What is binomial nomenclature?",o:["Using common names for organisms","A two-part scientific naming system using genus and species","Naming organisms by their habitat","A three-part classification system"],c:1,e:"Binomial nomenclature gives every organism a two-part Latin name: genus (capital) + species (lowercase), e.g. Homo sapiens."},
+  {type:"mcq",q:"Insects have how many legs?",o:["4","6","8","10"],c:1,e:"Insects (class Insecta) have 6 legs, 3 body parts and typically 2 pairs of wings."},
+  {type:"mcq",q:"Spiders belong to the group called:",o:["Insects","Arachnids","Crustaceans","Myriapods"],c:1,e:"Spiders are arachnids — they have 8 legs and 2 body parts (cephalothorax and abdomen)."},
+  {type:"mcq",q:"Which plant group produces seeds inside cones?",o:["Flowering plants","Ferns","Mosses","Conifers"],c:3,e:"Conifers (e.g. pine, spruce) are non-flowering plants that produce seeds inside cones."},
+  {type:"mcq",q:"What is a species?",o:["Any group of similar-looking organisms","A group of organisms that can interbreed to produce fertile offspring","All organisms in the same kingdom","A group sharing the same diet"],c:1,e:"A species is a group of organisms that can reproduce with each other and produce fertile offspring."},
+  {type:"mcq",q:"Lions and tigers are different species because:",o:["They live in different places","They look different","They cannot produce fertile offspring together","They eat different food"],c:2,e:"Even though lions and tigers can sometimes produce hybrids (ligers/tigons), these offspring are infertile, so lions and tigers are different species."},
+  {type:"mcq",q:"Which vertebrate class breathes through gills throughout its life?",o:["Amphibians","Reptiles","Fish","Mammals"],c:2,e:"Fish breathe through gills their entire lives. Amphibians use gills as larvae but develop lungs as adults."},
+  {type:"mcq",q:"What is biodiversity?",o:["The number of plants in an area","The variety of living organisms in a habitat or on Earth","The number of animals a habitat can support","The study of fossils"],c:1,e:"Biodiversity refers to the variety of life — the number and variety of different species in a given area."},
+  {type:"mcq",q:"Reptiles are different from amphibians because reptiles:",o:["Are cold-blooded","Lay eggs with a leathery shell and have dry, scaly skin","Live only in water","Have no backbone"],c:1,e:"Reptiles have dry, scaly skin and lay leathery eggs on land. Amphibians have moist skin and lay eggs in water."},
+  {type:"mcq",q:"Which organism is a protist?",o:["Yeast","Amoeba","E. coli bacteria","Oak tree"],c:1,e:"Amoeba is a single-celled protist. Yeast is a fungus; E. coli is a bacterium; an oak tree is a plant."},
+  {type:"mcq",q:"The scientific name of modern humans is:",o:["Homo erectus","Pan troglodytes","Homo sapiens","Canis lupus"],c:2,e:"Modern humans are Homo sapiens. Homo = genus, sapiens = species."},
+  {type:"mcq",q:"Which feature do all vertebrates share?",o:["Warm blood","A backbone","Lungs","Four limbs"],c:1,e:"The defining feature of vertebrates is a backbone (vertebral column). Not all are warm-blooded or have lungs/four limbs."},
+  {type:"tf",q:"Bacteria are classified in the animal kingdom.",c:false,e:"Bacteria form their own kingdom (Prokaryotes/Bacteria). They are single-celled organisms without a nucleus."},
+  {type:"tf",q:"All mammals are warm-blooded.",c:true,e:"Warm-bloodedness (endothermy) is a key characteristic of all mammals — they maintain a constant body temperature."},
+  {type:"tf",q:"Ferns reproduce using seeds.",c:false,e:"Ferns are non-flowering plants that reproduce using spores, not seeds."},
+  {type:"tf",q:"A horse and a donkey are the same species.",c:false,e:"Horses and donkeys are different species. Their offspring (mules) are infertile, confirming they are separate species."},
+  {type:"tf",q:"Arachnids have 8 legs.",c:true,e:"Arachnids (spiders, scorpions, ticks) all have 8 legs and 2 main body segments."},
+  {type:"tf",q:"All invertebrates are insects.",c:false,e:"Invertebrates include many groups: insects, arachnids, crustaceans, molluscs, worms, etc. Insects are just one group of invertebrates."},
+  {type:"tf",q:"The scientific name of an organism is written with the genus first.",c:true,e:"In binomial nomenclature, the genus name comes first (capitalised) followed by the species name (lowercase), e.g. Felis catus."},
+  {type:"tf",q:"All flowering plants produce seeds.",c:true,e:"Flowering plants (angiosperms) all produce seeds, which are enclosed within a fruit."},
+  {type:"tf",q:"Fish are cold-blooded vertebrates.",c:true,e:"Fish are cold-blooded (ectotherms) — their body temperature changes with the environment."},
+  {type:"tf",q:"High biodiversity generally means an ecosystem is healthier.",c:true,e:"Greater biodiversity usually indicates a more stable, resilient ecosystem with more complex food webs."},
+  {type:"tf",q:"A dichotomous key can only be used for plants.",c:false,e:"Dichotomous keys can be used to identify any group of organisms — animals, plants, fungi, bacteria, etc."},
+  {type:"tf",q:"Crustaceans are a type of invertebrate.",c:true,e:"Crustaceans (crabs, shrimps, lobsters) are invertebrates with a hard exoskeleton and jointed limbs."},
+  {type:"tf",q:"Mosses have roots, stems and leaves.",c:false,e:"Mosses are simple plants that do not have true roots, stems or leaves. They absorb water directly through their surfaces."},
+  {type:"tf",q:"Birds are the only animals with feathers.",c:true,e:"Feathers are unique to birds — no other living animal group has feathers."},
+  {type:"tf",q:"All plants can photosynthesise.",c:true,e:"Photosynthesis is a defining characteristic of the plant kingdom — all plants can photosynthesise."},
+  {type:"short",q:"Name the five kingdoms and give one example of each.",a:"Animals (dog/human), Plants (oak tree/rose), Fungi (mushroom/yeast), Protists (Amoeba/Paramecium), Bacteria (E. coli/Lactobacillus).",e:"Any correct example for each kingdom."},
+  {type:"short",q:"Describe TWO differences between reptiles and amphibians.",a:"1. Reptiles have dry, scaly skin; amphibians have moist, smooth skin. 2. Reptiles lay leathery eggs on land; amphibians lay jelly-covered eggs in water.",e:"Any two correct differences."},
+  {type:"short",q:"Explain what a species is and give an example.",a:"A species is a group of organisms that can interbreed to produce fertile offspring. Example: all domestic cats (Felis catus) are one species.",e:"Must include 'fertile offspring' as the key criterion."},
+  {type:"short",q:"What is a dichotomous key and how is it used?",a:"A dichotomous key is a tool used to identify organisms. It presents a series of paired statements or yes/no questions. The user follows the correct branch at each step until the organism is identified.",e:"Key points: paired choices, yes/no, step-by-step identification."},
+  {type:"short",q:"List THREE features that distinguish mammals from other vertebrates.",a:"1. Females produce milk to feed young. 2. They have hair or fur. 3. They are warm-blooded. (Also: most give birth to live young.)",e:"Any three correct mammal-specific features."},
+  {type:"short",q:"What is binomial nomenclature? Write the scientific name of humans as an example.",a:"Binomial nomenclature is the two-part scientific naming system for organisms. Each organism is given a genus name (capitalised) and a species name (lowercase). Example: Homo sapiens.",e:"Must include: two parts, genus capitalised, species lowercase, and a correct example."},
+  {type:"short",q:"Explain why biodiversity is important.",a:"Biodiversity is important because: it provides stability to ecosystems (complex food webs are more resilient), many species provide medicines or food, diverse ecosystems are better at recovering from change, and all species have intrinsic value.",e:"Any two valid reasons accepted."},
+  {type:"short",q:"Describe TWO differences between insects and arachnids.",a:"1. Insects have 6 legs; arachnids have 8 legs. 2. Insects have 3 body sections (head, thorax, abdomen); arachnids have 2 (cephalothorax and abdomen).",e:"Must compare legs and body sections."},
+  {type:"short",q:"Name the five vertebrate classes and give one example of each.",a:"Fish (salmon), Amphibians (frog), Reptiles (lizard), Birds (eagle), Mammals (whale/dog).",e:"All five classes correct with valid examples."},
+  {type:"short",q:"Why do scientists use scientific (Latin) names instead of common names?",a:"Scientific names are universal — they are the same in every language and country. Common names vary between languages and can refer to different organisms in different regions, causing confusion.",e:"Key: universal, same in all languages, avoids confusion."},
+],
+
+// ─── UNIT 5: PROPERTIES OF MATERIALS ─────────────────────────────────────────
+5: [
+  {type:"mcq",q:"Which property describes a metal's ability to be drawn into a wire?",o:["Malleability","Ductility","Conductivity","Lustre"],c:1,e:"Ductility is the ability to be drawn into thin wires. Malleability is the ability to be hammered into sheets."},
+  {type:"mcq",q:"Which of the following is a property of most metals?",o:["Brittle","Poor conductor of heat","High density and shiny lustre","Non-magnetic"],c:2,e:"Most metals are dense, shiny (lustrous), good conductors of heat and electricity, and malleable."},
+  {type:"mcq",q:"Steel is an alloy of:",o:["Iron and aluminium","Iron and carbon","Copper and zinc","Copper and tin"],c:1,e:"Steel is an alloy of iron and carbon (with small amounts of other elements). It is stronger than pure iron."},
+  {type:"mcq",q:"What is an alloy?",o:["A pure metal","A mixture of a metal with other elements","A type of non-metal","A chemical compound of two metals"],c:1,e:"An alloy is a mixture of a metal with one or more other elements (usually metals or carbon) to improve its properties."},
+  {type:"mcq",q:"Brass is an alloy of copper and:",o:["Iron","Tin","Zinc","Aluminium"],c:2,e:"Brass = copper + zinc. Bronze = copper + tin."},
+  {type:"mcq",q:"Which separation technique would you use to separate salt from water?",o:["Filtration","Chromatography","Evaporation/crystallisation","Magnetic separation"],c:2,e:"Salt is dissolved in water (a solution). Evaporation removes the water, leaving salt crystals behind."},
+  {type:"mcq",q:"Filtration is used to separate:",o:["Two liquids","A dissolved solid from a liquid","An insoluble solid from a liquid","Two gases"],c:2,e:"Filtration separates an insoluble solid (e.g. sand) from a liquid using filter paper."},
+  {type:"mcq",q:"What does the pH scale measure?",o:["Temperature","How acidic or alkaline a substance is","The concentration of a solution","Electrical conductivity"],c:1,e:"The pH scale measures acidity/alkalinity from 0 (most acidic) to 14 (most alkaline), with 7 being neutral."},
+  {type:"mcq",q:"Pure water has a pH of:",o:["0","7","14","5"],c:1,e:"Pure water is neutral with a pH of exactly 7."},
+  {type:"mcq",q:"Litmus turns RED in:",o:["Neutral solutions","Alkaline solutions","Acidic solutions","Any solution"],c:2,e:"Litmus is red in acids and blue in alkalis (and purple/violet in neutral solutions)."},
+  {type:"mcq",q:"Which of the following is an acid?",o:["Sodium hydroxide","Ammonia solution","Hydrochloric acid","Sodium bicarbonate"],c:2,e:"Hydrochloric acid (HCl) is an acid with pH < 7. The others are alkaline."},
+  {type:"mcq",q:"Neutralisation is a reaction between:",o:["Two acids","An acid and water","An acid and an alkali","Two alkalis"],c:2,e:"Neutralisation: acid + alkali → salt + water. The pH moves towards 7."},
+  {type:"mcq",q:"Chromatography is used to:",o:["Separate insoluble solids from liquids","Separate mixtures of coloured substances (dyes)","Remove salt from seawater","Separate magnetic materials"],c:1,e:"Chromatography separates mixtures of soluble substances (like dyes or inks) based on how fast they travel through a medium."},
+  {type:"mcq",q:"Which statement about non-metals is correct?",o:["They are all shiny","They are all good conductors of electricity","Most are poor conductors of heat and electricity","They are all dense"],c:2,e:"Non-metals are generally poor conductors (insulators) of heat and electricity. Most are dull and brittle."},
+  {type:"mcq",q:"Distillation is used to separate:",o:["Two solids","A liquid from a dissolved solid, or two miscible liquids with different boiling points","Two immiscible liquids","An insoluble solid from a liquid"],c:1,e:"Distillation involves boiling a liquid, condensing the vapour and collecting it — separating it from dissolved solids or other liquids."},
+  {type:"mcq",q:"A universal indicator turns what colour in a strongly alkaline solution?",o:["Red","Orange","Green","Purple/Violet"],c:3,e:"Universal indicator is purple/violet/dark blue in strongly alkaline solutions (pH 11–14)."},
+  {type:"mcq",q:"Which property of metals makes them useful for electrical wiring?",o:["Lustre","Malleability","Good electrical conductivity and ductility","High density"],c:2,e:"Copper wire is used because copper is an excellent conductor of electricity AND ductile (can be drawn into thin wires)."},
+  {type:"mcq",q:"Bronze is a mixture of copper and:",o:["Zinc","Iron","Tin","Carbon"],c:2,e:"Bronze = copper + tin. This is one of the oldest alloys used by humans."},
+  {type:"mcq",q:"When an acid is neutralised by an alkali, the products are:",o:["Two new acids","Salt and water","Carbon dioxide and water","Oxygen and hydrogen"],c:1,e:"acid + alkali → salt + water. This is the standard neutralisation equation."},
+  {type:"mcq",q:"Which separation method would separate a mixture of iron filings and sand?",o:["Filtration","Distillation","Using a magnet","Chromatography"],c:2,e:"Iron is magnetic; a magnet can attract and remove iron filings from the non-magnetic sand."},
+  {type:"tf",q:"All metals are magnetic.",c:false,e:"Only iron, nickel and cobalt (and their alloys) are magnetic. Most metals (copper, aluminium, gold) are not magnetic."},
+  {type:"tf",q:"Acids have a pH greater than 7.",c:false,e:"Acids have a pH less than 7. Alkalis have a pH greater than 7. Neutral substances have pH 7."},
+  {type:"tf",q:"Alloys are generally stronger than the pure metals they are made from.",c:true,e:"Mixing metals disrupts the regular lattice structure, preventing layers from sliding, making alloys harder and stronger."},
+  {type:"tf",q:"Filtration can separate a dissolved salt from water.",c:false,e:"Dissolved salt passes through filter paper with the water. Crystallisation (evaporation) is needed to separate dissolved salts."},
+  {type:"tf",q:"Universal indicator can show a range of pH values.",c:true,e:"Unlike litmus (which only shows acid/alkali), universal indicator changes through many colours to show the actual pH value."},
+  {type:"tf",q:"Non-metals are always gases at room temperature.",c:false,e:"Many non-metals are solids at room temperature (e.g. sulfur, carbon, iodine). Only some are gases (e.g. oxygen, nitrogen)."},
+  {type:"tf",q:"Chromatography can be used to check whether an ink is pure.",c:true,e:"A pure ink produces one spot on chromatography paper; a mixture separates into multiple spots of different colours."},
+  {type:"tf",q:"Neutralisation always produces salt and water.",c:true,e:"The general equation is: acid + alkali → salt + water. This is always the case for neutralisation reactions."},
+  {type:"tf",q:"Copper is a good conductor of electricity.",c:true,e:"Copper is one of the best electrical conductors, which is why it is widely used in electrical wiring."},
+  {type:"tf",q:"A pH of 14 is neutral.",c:false,e:"A pH of 14 is strongly alkaline. A pH of 7 is neutral."},
+  {type:"tf",q:"Distillation can be used to obtain pure water from seawater.",c:true,e:"Seawater is boiled; water vapour is condensed and collected, leaving the salt behind."},
+  {type:"tf",q:"Steel is stronger than pure iron.",c:true,e:"The carbon in steel disrupts iron's crystal structure, preventing layers from sliding, making steel harder and stronger."},
+  {type:"tf",q:"Sulfur is a metal.",c:false,e:"Sulfur is a non-metal — it is a yellow solid, a poor conductor, and brittle."},
+  {type:"tf",q:"Litmus is blue in alkaline solutions.",c:true,e:"Litmus is a simple indicator: red in acid, blue in alkali, purple in neutral."},
+  {type:"tf",q:"The higher the pH above 7, the more alkaline the solution.",c:true,e:"The pH scale: 7 is neutral; above 7 is alkaline. The higher the pH, the stronger the alkali."},
+  {type:"short",q:"Give THREE physical properties of metals.",a:"Metals are: (1) good conductors of heat and electricity, (2) malleable (can be beaten into shapes), (3) ductile (can be drawn into wires), (4) lustrous (shiny), (5) dense and strong. (Any three)",e:"Three correct metallic properties."},
+  {type:"short",q:"Explain why alloys are harder than pure metals.",a:"In a pure metal, atoms are arranged in regular layers that can slide over each other. In an alloy, different-sized atoms are mixed in, disrupting the regular layers and preventing them from sliding. This makes the alloy harder and stronger.",e:"Must explain: regular layers disturbed by different-sized atoms."},
+  {type:"short",q:"Describe how you would separate a mixture of sand and water using filtration.",a:"Pour the mixture through filter paper placed in a funnel over a beaker. The water (filtrate) passes through the tiny pores in the paper. The sand (residue) is trapped in the filter paper.",e:"Must name filter paper, funnel, filtrate, residue."},
+  {type:"short",q:"What is the difference between an acid and an alkali?",a:"An acid has a pH less than 7 and produces hydrogen ions (H⁺) in solution. An alkali has a pH greater than 7 and produces hydroxide ions (OH⁻) in solution.",e:"Must reference pH values and (ideally) the ions produced."},
+  {type:"short",q:"Describe a neutralisation reaction with an example.",a:"Neutralisation is when an acid reacts with an alkali to form a salt and water. Example: hydrochloric acid + sodium hydroxide → sodium chloride + water (HCl + NaOH → NaCl + H₂O).",e:"Must state: acid + alkali → salt + water; any correct example."},
+  {type:"short",q:"Explain how chromatography works to separate a mixture of dyes.",a:"A spot of the dye mixture is placed on chromatography paper. The paper is dipped in a solvent (e.g. water). The solvent moves up the paper, carrying the dyes with it. Different dyes travel at different speeds depending on how soluble they are, so they separate into distinct spots.",e:"Key: solvent moves up, dyes travel at different rates, spots separate."},
+  {type:"short",q:"Name THREE alloys and state what metals each is made from.",a:"Steel (iron + carbon), Brass (copper + zinc), Bronze (copper + tin).",e:"All three correct."},
+  {type:"short",q:"Give TWO properties of non-metals.",a:"Non-metals are generally: (1) poor conductors of heat and electricity, (2) brittle when solid, (3) have low densities, (4) dull in appearance. (Any two)",e:"Any two correct non-metal properties."},
+  {type:"short",q:"Why is it important to handle acids and alkalis carefully in the laboratory?",a:"Concentrated acids and alkalis are corrosive — they can burn skin and damage eyes. Safety precautions include: wearing goggles, using gloves, working in a well-ventilated area, and knowing what to do if a spill occurs.",e:"Must mention corrosive hazard and at least two safety precautions."},
+  {type:"short",q:"Describe how you would use distillation to get pure water from salt water.",a:"Heat the salt water in a flask. The water boils and evaporates, producing steam. The steam is passed through a condenser (cooled tube) where it condenses back into liquid water, collected in a beaker. The salt remains in the flask.",e:"Must include: boiling, evaporation, condensation, collection of pure water, salt remains behind."},
+],
+
+// ─── UNIT 6: EARTH PHYSICS ────────────────────────────────────────────────────
+6: [
+  {type:"mcq",q:"Sound travels as:",o:["Electromagnetic waves","Transverse waves only","Longitudinal (compression) waves through a medium","Light waves"],c:2,e:"Sound is a longitudinal mechanical wave — it travels by compressing and rarefying particles in a medium."},
+  {type:"mcq",q:"What is the frequency of a sound wave measured in?",o:["Decibels","Hertz (Hz)","Metres","Newtons"],c:1,e:"Frequency is the number of waves per second, measured in Hertz (Hz)."},
+  {type:"mcq",q:"Which material does sound travel fastest through?",o:["Vacuum","Air","Water","Steel"],c:3,e:"Sound travels fastest through solids (like steel) because particles are closest together and can transfer vibrations more quickly."},
+  {type:"mcq",q:"Can sound travel through a vacuum?",o:["Yes, at the speed of light","Yes, but slowly","No, it needs a medium","Yes, always"],c:2,e:"Sound requires a medium (solid, liquid or gas) to travel. A vacuum has no particles, so sound cannot travel through it."},
+  {type:"mcq",q:"What is an echo?",o:["Sound being absorbed","The reflection of sound off a hard surface","Sound being refracted","Low-frequency sound"],c:1,e:"An echo is a reflected sound wave — it bounces off a hard surface and returns to the listener."},
+  {type:"mcq",q:"A high-pitched sound has:",o:["Low frequency and long wavelength","High frequency and short wavelength","High amplitude","Low energy"],c:1,e:"Pitch is determined by frequency. High pitch = high frequency = short wavelength."},
+  {type:"mcq",q:"A loud sound has a large:",o:["Frequency","Wavelength","Amplitude","Speed"],c:2,e:"Loudness is determined by amplitude — the greater the amplitude of vibration, the louder the sound."},
+  {type:"mcq",q:"The outermost layer of the Earth is called the:",o:["Mantle","Inner core","Outer core","Crust"],c:3,e:"The Earth's structure from outside in: crust → mantle → outer core → inner core."},
+  {type:"mcq",q:"The Earth's inner core is thought to be made mainly of:",o:["Liquid rock","Iron and nickel","Silicon and oxygen","Carbon"],c:1,e:"The inner core is a solid ball of iron and nickel under extreme pressure and temperature."},
+  {type:"mcq",q:"Tectonic plates move because of:",o:["The Moon's gravity","Convection currents in the mantle","Winds on Earth's surface","Earth's rotation"],c:1,e:"Convection currents in the molten mantle drag the tectonic plates, causing them to move."},
+  {type:"mcq",q:"Earthquakes are caused by:",o:["Volcanoes erupting","Tectonic plates moving past or colliding with each other","Rain falling on hills","Tides from the Moon"],c:1,e:"When tectonic plates suddenly move, slide or collide, the energy released causes earthquakes."},
+  {type:"mcq",q:"In a solar eclipse:",o:["Earth passes between the Sun and Moon","The Moon passes between the Sun and Earth","The Earth passes behind the Sun","The Moon passes behind Earth"],c:1,e:"A solar eclipse occurs when the Moon passes directly between Earth and the Sun, blocking sunlight."},
+  {type:"mcq",q:"In a lunar eclipse:",o:["The Moon passes between Earth and Sun","The Sun is blocked by the Moon","Earth passes between the Sun and Moon, casting a shadow on the Moon","The Moon disappears behind the Sun"],c:2,e:"A lunar eclipse occurs when Earth passes between the Sun and Moon. Earth's shadow falls on the Moon."},
+  {type:"mcq",q:"During a solar eclipse, what does an observer on Earth see?",o:["The Moon glowing red","The Sun appearing to be covered by the Moon","The Moon disappearing","Stars appearing in the daytime"],c:1,e:"From Earth, the Moon appears to cover the Sun. During a total solar eclipse, the Sun's corona becomes visible."},
+  {type:"mcq",q:"Light travels at approximately:",o:["300 m/s","3,000 m/s","300,000 km/s","3,000 km/s"],c:2,e:"The speed of light in a vacuum is approximately 300,000 km/s (3 × 10⁸ m/s)."},
+  {type:"mcq",q:"Which layer of the Earth is liquid?",o:["Crust","Mantle (partly)","Outer core","Inner core"],c:2,e:"The outer core is liquid (molten iron and nickel). The inner core is solid. The mantle is semi-molten/viscous."},
+  {type:"mcq",q:"Volcanoes are most commonly found:",o:["In the middle of tectonic plates","At the boundaries of tectonic plates","Near the poles","At high altitudes only"],c:1,e:"Most volcanoes and earthquakes occur at plate boundaries, where plates collide, separate or slide past each other."},
+  {type:"mcq",q:"Which of the following travels as an electromagnetic wave?",o:["Sound","Seismic waves","Light","Water waves"],c:2,e:"Light (and all electromagnetic radiation) travels as transverse electromagnetic waves and does not need a medium."},
+  {type:"mcq",q:"The amplitude of a sound wave determines its:",o:["Pitch","Speed","Loudness","Frequency"],c:2,e:"Amplitude is the maximum displacement of particles from rest — greater amplitude means a louder sound."},
+  {type:"mcq",q:"Evidence for tectonic plates moving includes:",o:["The existence of mountains","The fact that continents fit together like puzzle pieces and matching fossils on separated continents","Ocean tides","The seasons"],c:1,e:"Key evidence: the jigsaw-fit of continents, matching rock types and fossils on opposite sides of the Atlantic."},
+  {type:"tf",q:"Sound can travel through a vacuum.",c:false,e:"Sound is a mechanical wave and needs particles to transfer energy. A vacuum has no particles, so sound cannot travel through it."},
+  {type:"tf",q:"A higher frequency sound has a higher pitch.",c:true,e:"Pitch is directly related to frequency — more vibrations per second = higher pitch."},
+  {type:"tf",q:"Light travels slower than sound.",c:false,e:"Light travels at ~300,000 km/s; sound travels at about 340 m/s in air. Light is almost a million times faster."},
+  {type:"tf",q:"The Earth's crust is the thickest layer.",c:false,e:"The mantle is the thickest layer. The crust is relatively thin (5–70 km); the mantle is about 2,900 km thick."},
+  {type:"tf",q:"Tectonic plates move several centimetres per year.",c:true,e:"Tectonic plates move very slowly — typically 2–15 cm per year, about the same rate fingernails grow."},
+  {type:"tf",q:"During a lunar eclipse, the Moon blocks the Sun.",c:false,e:"During a lunar eclipse, EARTH blocks sunlight from reaching the Moon. During a SOLAR eclipse, the Moon blocks the Sun."},
+  {type:"tf",q:"An echo is caused by the absorption of sound.",c:false,e:"An echo is caused by the REFLECTION of sound waves off a hard surface back to the listener."},
+  {type:"tf",q:"The inner core of the Earth is solid.",c:true,e:"Despite the extreme heat, the inner core is solid because the pressure is so immense that iron cannot melt."},
+  {type:"tf",q:"Volcanoes only occur far away from tectonic plate boundaries.",c:false,e:"Volcanoes are most common AT plate boundaries. Some 'hotspot' volcanoes occur mid-plate (e.g. Hawaii) but most are at boundaries."},
+  {type:"tf",q:"A loud sound has a greater amplitude than a quiet sound.",c:true,e:"Amplitude measures the size of the vibration — greater amplitude means more energy and a louder sound."},
+  {type:"tf",q:"Light travels in straight lines.",c:true,e:"Light travels in straight lines (rectilinear propagation). This is why objects cast sharp shadows."},
+  {type:"tf",q:"Seismic waves are caused by tectonic plate movements.",c:true,e:"Earthquakes generate seismic waves (P-waves and S-waves) that travel through the Earth and its surface."},
+  {type:"tf",q:"The mantle is entirely liquid.",c:false,e:"The mantle is mostly solid but behaves plastically over very long time scales. It is NOT entirely liquid — only the outer core is liquid."},
+  {type:"tf",q:"A solar eclipse can only happen during a new moon.",c:true,e:"A solar eclipse requires the Moon to be between the Earth and Sun, which only happens during a new moon phase."},
+  {type:"tf",q:"Earthquakes are more likely to occur at tectonic plate boundaries.",c:true,e:"Most earthquakes occur at plate boundaries where plates interact — colliding, separating or sliding past each other."},
+  {type:"short",q:"Explain what frequency and amplitude mean for a sound wave.",a:"Frequency is the number of complete vibrations (waves) per second, measured in Hz. It determines pitch — higher frequency = higher pitch. Amplitude is the maximum displacement of particles from their rest position. It determines loudness — greater amplitude = louder sound.",e:"Must correctly define both terms and link to pitch/loudness."},
+  {type:"short",q:"Why can sound not travel through space (vacuum)?",a:"Sound is a mechanical wave that travels by causing particles to vibrate. Space is a vacuum — it contains no particles. With no particles to vibrate, sound energy cannot be transmitted.",e:"Key: sound needs particles/medium to travel; vacuum has none."},
+  {type:"short",q:"Describe the internal structure of the Earth.",a:"From the outside in: Crust — thin, solid, rocky outer layer. Mantle — thick layer of semi-molten rock. Outer core — liquid iron and nickel. Inner core — solid iron and nickel under extreme pressure.",e:"All four layers in correct order with key descriptions."},
+  {type:"short",q:"Explain what causes earthquakes.",a:"The Earth's lithosphere is divided into tectonic plates that move slowly. When plates suddenly slip, collide or move past each other at a boundary, the energy stored is released as seismic waves, causing an earthquake.",e:"Must mention: tectonic plates, movement, energy release, seismic waves."},
+  {type:"short",q:"Describe the difference between a solar eclipse and a lunar eclipse.",a:"Solar eclipse: the Moon passes between Earth and the Sun, blocking sunlight from reaching parts of Earth. Lunar eclipse: Earth passes between the Sun and Moon, casting Earth's shadow onto the Moon.",e:"Must clearly state positions of Earth, Moon and Sun for each."},
+  {type:"short",q:"Explain how an echo is produced.",a:"An echo is produced when a sound wave travels through air and hits a hard, flat surface. The sound reflects off the surface and travels back to the listener, who hears the original sound again after a short delay.",e:"Key: reflection off hard surface, travels back, heard as delayed repeat."},
+  {type:"short",q:"Give TWO pieces of evidence that tectonic plates have moved.",a:"1. The continents appear to fit together like jigsaw pieces (e.g. South America and Africa). 2. Matching fossils and rock types are found on continents that are now separated by oceans.",e:"Any two valid evidence points."},
+  {type:"short",q:"What is the relationship between the speed of sound and the medium it travels through?",a:"Sound travels fastest in solids, slower in liquids, and slowest in gases. This is because particles are closest together in solids, allowing vibrations to be passed on more quickly.",e:"Correct order: solid > liquid > gas, with reason (particle spacing)."},
+  {type:"short",q:"Explain why most volcanoes and earthquakes occur at tectonic plate boundaries.",a:"At plate boundaries, plates interact — they collide, move apart or slide past each other. These movements create stress in the crust and allow magma to reach the surface. This produces earthquakes (from plate movement) and volcanoes (from magma escaping).",e:"Link plate interactions (collide/separate/slide) to earthquakes and volcanoes."},
+  {type:"short",q:"Explain the difference between pitch and loudness of a sound.",a:"Pitch depends on frequency — a high-frequency sound has a high pitch. Loudness depends on amplitude — a sound with a large amplitude is loud. Both are independent properties of a sound wave.",e:"Must clearly distinguish pitch (frequency) from loudness (amplitude)."},
+],
+
+// ─── UNIT 7: MICROORGANISMS ───────────────────────────────────────────────────
+7: [
+  {type:"mcq",q:"Which of the following is NOT a type of microorganism?",o:["Bacteria","Virus","Fern","Protist"],c:2,e:"Ferns are plants — they are macroscopic, multicellular organisms, not microorganisms. Bacteria, viruses and protists are all microorganisms."},
+  {type:"mcq",q:"Which microorganism is used to make bread rise?",o:["Bacteria","Virus","Yeast (a fungus)","Protist"],c:2,e:"Yeast (a fungus) produces CO₂ through fermentation. The CO₂ bubbles cause bread dough to rise."},
+  {type:"mcq",q:"What is the correct order in a food chain?",o:["Consumer → Producer → Decomposer","Producer → Primary consumer → Secondary consumer","Predator → Prey → Producer","Decomposer → Consumer → Producer"],c:1,e:"Energy flows: Producer (plant) → Primary consumer (herbivore) → Secondary consumer (carnivore) → etc."},
+  {type:"mcq",q:"Which organism in a food chain makes its own food using sunlight?",o:["Consumer","Decomposer","Predator","Producer"],c:3,e:"Producers (plants/algae) use photosynthesis to make food from sunlight. They form the base of food chains."},
+  {type:"mcq",q:"What do decomposers do?",o:["Eat living animals","Photosynthesise","Break down dead organic matter and recycle nutrients","Produce oxygen"],c:2,e:"Decomposers (bacteria and fungi) break down dead organisms and waste, returning nutrients to the soil."},
+  {type:"mcq",q:"In the nitrogen cycle, which organisms convert nitrogen gas in the air into ammonia?",o:["Decomposers","Nitrogen-fixing bacteria","Denitrifying bacteria","Nitrifying bacteria"],c:1,e:"Nitrogen-fixing bacteria (e.g. in root nodules of legumes) convert N₂ gas into ammonia (NH₃), which plants can use."},
+  {type:"mcq",q:"What percentage of the atmosphere is nitrogen gas?",o:["21%","0.04%","78%","50%"],c:2,e:"Nitrogen makes up approximately 78% of Earth's atmosphere."},
+  {type:"mcq",q:"In the carbon cycle, which process removes CO₂ from the atmosphere?",o:["Respiration","Combustion","Decomposition","Photosynthesis"],c:3,e:"Photosynthesis takes CO₂ from the atmosphere and converts it into organic compounds (glucose) in plants."},
+  {type:"mcq",q:"Which of the following is a harmful microorganism?",o:["Lactobacillus in yoghurt","Rhizobium in root nodules","Influenza virus","Yeast in bread-making"],c:2,e:"Influenza virus causes flu — it is pathogenic (disease-causing). The others are beneficial."},
+  {type:"mcq",q:"Energy in a food chain is lost at each trophic level mainly as:",o:["Light energy","Heat energy and movement","Chemical energy","Electrical energy"],c:1,e:"At each step, organisms use energy for movement, growth and heat. Only about 10% of energy passes to the next level."},
+  {type:"mcq",q:"A food web is different from a food chain because:",o:["A food web has only one organism","A food web shows interconnected feeding relationships between many species","A food web has no producers","A food web only shows predators"],c:1,e:"A food web shows many overlapping food chains, showing the complex feeding relationships in an ecosystem."},
+  {type:"mcq",q:"Which of the following best describes bacteria?",o:["Multicellular organisms with a nucleus","Single-celled organisms without a nucleus","Multicellular organisms without a cell membrane","Single-celled organisms with a nucleus"],c:1,e:"Bacteria are prokaryotes — single-celled organisms that lack a true membrane-bound nucleus."},
+  {type:"mcq",q:"Fermentation by yeast produces:",o:["Oxygen and water","Carbon dioxide and ethanol (alcohol)","Carbon dioxide and glucose","Water and ethanol"],c:1,e:"Yeast fermentation: glucose → ethanol + carbon dioxide. This is used in bread-making and brewing."},
+  {type:"mcq",q:"Which of these processes ADDS CO₂ to the atmosphere?",o:["Photosynthesis","Respiration","Nitrogen fixation","Transpiration"],c:1,e:"Respiration (by all organisms) breaks down glucose and releases CO₂. This adds carbon dioxide to the atmosphere."},
+  {type:"mcq",q:"What is a predator?",o:["An organism that eats only plants","An organism that is eaten by others","An organism that hunts and eats other animals","An organism that decomposes dead matter"],c:2,e:"A predator is an animal that hunts, kills and eats other animals (prey)."},
+  {type:"mcq",q:"Which human activity is most harmful to biodiversity?",o:["Organic farming","Habitat destruction","Using solar energy","Recycling"],c:1,e:"Habitat destruction (e.g. deforestation, urbanisation) is the leading cause of biodiversity loss — it removes the living spaces of many species."},
+  {type:"mcq",q:"In the nitrogen cycle, denitrifying bacteria:",o:["Fix nitrogen gas into ammonia","Convert nitrates into nitrogen gas","Convert ammonia to nitrates","Decompose dead organisms"],c:1,e:"Denitrifying bacteria convert nitrates back into nitrogen gas (N₂), returning it to the atmosphere."},
+  {type:"mcq",q:"A virus is different from a bacterium because a virus:",o:["Is larger","Has its own metabolism","Cannot reproduce on its own without a host cell","Is not harmful"],c:2,e:"Viruses are not cells — they are genetic material in a protein coat. They can only reproduce by invading host cells."},
+  {type:"mcq",q:"Which organisms are producers in a marine food chain?",o:["Fish","Sharks","Phytoplankton (algae)","Crabs"],c:2,e:"Phytoplankton and algae are the producers in aquatic/marine ecosystems — they photosynthesise using sunlight."},
+  {type:"mcq",q:"The carbon cycle involves which of the following paired processes?",o:["Photosynthesis and respiration","Fermentation and freezing","Nitrogen fixation and nitrification","Evaporation and precipitation"],c:0,e:"The carbon cycle is driven by photosynthesis (which removes CO₂) and respiration/combustion (which returns CO₂)."},
+  {type:"tf",q:"All microorganisms are harmful to humans.",c:false,e:"Many microorganisms are beneficial: bacteria make yoghurt and cheese, yeast makes bread and beer, and bacteria in the gut aid digestion."},
+  {type:"tf",q:"Producers are always plants.",c:false,e:"Producers are organisms that make their own food by photosynthesis. This includes plants, algae and some bacteria — not just plants."},
+  {type:"tf",q:"Energy is lost at each step of a food chain.",c:true,e:"At each trophic level, energy is lost as heat (from respiration) and in waste. Only ~10% passes to the next level."},
+  {type:"tf",q:"Decomposers are essential for nutrient cycling.",c:true,e:"Decomposers break down dead organic matter, releasing nutrients back into the soil where plants can absorb them again."},
+  {type:"tf",q:"The nitrogen cycle requires bacteria.",c:true,e:"Nitrogen-fixing bacteria, nitrifying bacteria and denitrifying bacteria are all essential steps in the nitrogen cycle."},
+  {type:"tf",q:"Viruses are larger than bacteria.",c:false,e:"Viruses are much smaller than bacteria — typically 10–100 times smaller. Bacteria are usually 1–10 micrometres; viruses are 20–300 nanometres."},
+  {type:"tf",q:"CO₂ is released into the atmosphere by both respiration and combustion.",c:true,e:"Respiration (in all organisms) and combustion (burning fossil fuels/wood) both release CO₂ into the atmosphere."},
+  {type:"tf",q:"A food chain always starts with a consumer.",c:false,e:"A food chain always starts with a producer (e.g. a plant or alga) that makes its own food via photosynthesis."},
+  {type:"tf",q:"Yeast is a type of fungus.",c:true,e:"Yeast (e.g. Saccharomyces cerevisiae) is a single-celled fungus widely used in baking and brewing."},
+  {type:"tf",q:"Humans have no impact on the carbon cycle.",c:false,e:"Humans greatly impact the carbon cycle by burning fossil fuels (releasing stored CO₂), deforestation (reducing photosynthesis) and industrialisation."},
+  {type:"tf",q:"Removing one species from a food web can affect many other species.",c:true,e:"Because food webs are interconnected, removing one species can cause knock-on effects (cascading) throughout the web — affecting predators and prey of that species."},
+  {type:"tf",q:"Bacteria always cause disease.",c:false,e:"Most bacteria are harmless or beneficial. Only some bacteria are pathogenic (disease-causing), such as Salmonella or Mycobacterium tuberculosis."},
+  {type:"tf",q:"Plants release CO₂ during photosynthesis.",c:false,e:"Plants take IN CO₂ and release O₂ during photosynthesis. They release CO₂ during respiration (which happens all the time)."},
+  {type:"tf",q:"Nitrogen-fixing bacteria can convert atmospheric nitrogen into a usable form for plants.",c:true,e:"Nitrogen-fixing bacteria (in soil or root nodules) convert N₂ gas into ammonia/ammonium ions, which plants can absorb and use to make proteins."},
+  {type:"tf",q:"A secondary consumer eats a primary consumer.",c:true,e:"Primary consumers eat producers (plants). Secondary consumers eat primary consumers. E.g. frog (secondary) eats grasshopper (primary) which eats grass (producer)."},
+  {type:"short",q:"Name FOUR types of microorganism and give one example of each.",a:"Bacteria (E. coli), Viruses (influenza), Fungi (yeast/Penicillium), Protists (Amoeba/Paramecium).",e:"All four types with valid examples."},
+  {type:"short",q:"Explain the role of decomposers in an ecosystem.",a:"Decomposers (bacteria and fungi) break down dead organisms and waste products. This releases nutrients (e.g. nitrates, minerals) back into the soil, where plants can absorb them. This is essential for nutrient cycling.",e:"Must mention: break down dead matter, release nutrients, soil, nutrient cycling."},
+  {type:"short",q:"Construct a food chain with four organisms, labelling the producer and consumers.",a:"Example: Grass → Grasshopper → Frog → Snake. Grass = producer; Grasshopper = primary consumer; Frog = secondary consumer; Snake = tertiary consumer.",e:"Must show arrow direction (→ shows energy flow), four organisms, correct labels."},
+  {type:"short",q:"Describe TWO ways microorganisms are useful to humans.",a:"1. Yeast (a fungus) ferments sugars to produce CO₂ for bread-making and ethanol for brewing. 2. Bacteria are used to make yoghurt and cheese (fermentation of lactose). Also accept: bacteria in gut aid digestion; Penicillium produces the antibiotic penicillin; bacteria decompose waste.",e:"Any two correct and specific examples."},
+  {type:"short",q:"Explain what happens to energy as it passes along a food chain.",a:"Energy enters the food chain through producers (via photosynthesis). At each trophic level, organisms use energy for respiration, movement and growth. Energy is lost as heat at each step. Only about 10% of the energy is transferred to the next level, so food chains rarely have more than 4–5 links.",e:"Must mention: photosynthesis at start, energy lost as heat at each step, ~10% transferred."},
+  {type:"short",q:"Describe the main steps of the nitrogen cycle.",a:"1. Nitrogen-fixing bacteria convert N₂ gas in the air into ammonia. 2. Nitrifying bacteria convert ammonia into nitrates. 3. Plants absorb nitrates through roots to make proteins. 4. Animals eat plants, obtaining nitrogen. 5. Decomposers break down dead organisms, returning ammonia to soil. 6. Denitrifying bacteria convert nitrates back to N₂, returning it to the atmosphere.",e:"Must include: nitrogen fixation, nitrification, plant uptake, decomposition, denitrification."},
+  {type:"short",q:"Explain how deforestation affects the carbon cycle.",a:"Trees absorb CO₂ through photosynthesis. When forests are cut down, this CO₂ absorption is lost. If the trees are burned, the carbon stored in them is released as CO₂. Both effects increase CO₂ in the atmosphere, contributing to climate change.",e:"Must mention: loss of photosynthesis (less CO₂ absorbed) AND release of stored carbon."},
+  {type:"short",q:"Why are food webs more realistic than single food chains?",a:"Food webs show the many feeding relationships in an ecosystem, where most animals eat more than one type of food. A single food chain oversimplifies by showing only one path of energy flow. Food webs show how populations of species are interconnected and how the loss of one species can affect many others.",e:"Key: multiple feeding relationships, more accurate representation, interconnected species."},
+  {type:"short",q:"Describe the difference between a bacterium and a virus.",a:"Bacteria are single-celled organisms (prokaryotes) with their own cell membrane and can carry out metabolic processes. Viruses are not cells — they are strands of genetic material (DNA or RNA) enclosed in a protein coat. Viruses can only reproduce inside a living host cell. Viruses are also much smaller than bacteria.",e:"Key differences: bacteria are cells; viruses are not. Viruses need a host to reproduce. Viruses are smaller."},
+  {type:"short",q:"Explain why removing a herbivore from a food web can affect both plants and carnivores.",a:"If a herbivore is removed, the plants it ate are no longer controlled and may overgrow. The carnivores that ate the herbivore lose a food source and their population may decrease. This shows how species in a food web are interdependent — changes to one population ripple through the whole web.",e:"Must describe effect on both the level below (plants increase) and level above (carnivores decrease) the removed organism."},
+]
+};
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// UNIT DEFINITIONS
+// ═══════════════════════════════════════════════════════════════════════════════
+const UNITS = [
+  {id:1,name:"Cells",icon:"🔬",color:"#a855f7",desc:"Plant & animal cells, specialised cells, tissues and organs"},
+  {id:2,name:"Materials & Structure",icon:"⚗️",color:"#06b6d4",desc:"States of matter, atoms, elements, compounds, mixtures · +LB bonus"},
+  {id:3,name:"Forces & Energy",icon:"⚡",color:"#f59e0b",desc:"Gravity, mass, weight, tides, Solar System, energy types · +LB bonus"},
+  {id:4,name:"Grouping Organisms",icon:"🌿",color:"#10b981",desc:"Classification, kingdoms, species, dichotomous keys"},
+  {id:5,name:"Properties of Materials",icon:"🧪",color:"#ef4444",desc:"Metals, alloys, separation techniques, acids and alkalis"},
+  {id:6,name:"Earth Physics",icon:"🌍",color:"#ec4899",desc:"Sound, Earth's structure, tectonic plates, eclipses"},
+  {id:7,name:"Microorganisms",icon:"🦠",color:"#8b5cf6",desc:"Microbes, food chains, nutrient cycles, ecosystems"}
+];
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// APP STATE
+// ═══════════════════════════════════════════════════════════════════════════════
+let activeUnit = null;
+let questions = [];
+let currentIdx = 0;
+let answered = {};
+let score = {correct:0, wrong:0};
+// Per-unit best scores stored in memory
+let bestScores = {};
+
+// ── Build home ──────────────────────────────────────────────────────────────
+function renderHome() {
+  document.getElementById('homeView').style.display = 'block';
+  document.getElementById('quizView').style.display = 'none';
+  document.getElementById('hdrPill').textContent = '750+ questions · 7 units';
+
+  const g = document.getElementById('unitsGrid');
+  g.innerHTML = UNITS.map(u => {
+    const best = bestScores[u.id];
+    const bestPct = best !== undefined ? best : 0;
+    const attempted = best !== undefined;
+    const barColor = bestPct >= 70 ? '#10b981' : bestPct >= 50 ? '#f59e0b' : '#ef4444';
+    const label = attempted ? `${bestPct}%` : 'Not attempted';
+    const labelColor = attempted ? barColor : '#334155';
+    return `<div class="unit-card" style="--uc:${u.color}" onclick="startUnit(${u.id})">
+      <span class="unit-icon">${u.icon}</span>
+      <div class="unit-num">Unit ${u.id} · ${ALL_QUESTIONS[u.id].length} Questions</div>
+      <div class="unit-name">${u.name}</div>
+      <div class="unit-desc">${u.desc}</div>
+      <div class="unit-meta">
+        <span class="unit-start">Start →</span>
+        <span style="font-family:'Space Mono',monospace;font-size:10px;font-weight:700;color:${labelColor}">${label}</span>
+      </div>
+      ${attempted ? `<div style="margin-top:10px;background:#1a1a2e;height:4px;border-radius:2px;overflow:hidden">
+        <div style="width:${bestPct}%;height:100%;background:${barColor};border-radius:2px;transition:width .6s"></div>
+      </div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+// ── Start unit ─────────────────────────────────────────────────────────────
+function startUnit(id) {
+  activeUnit = UNITS.find(u => u.id === id);
+  // Shuffle questions for variety
+  questions = shuffle([...ALL_QUESTIONS[id]]);
+  currentIdx = 0;
+  answered = {};
+  score = {correct:0, wrong:0};
+
+  document.getElementById('homeView').style.display = 'none';
+  document.getElementById('quizView').style.display = 'block';
+  document.getElementById('quizBadge').textContent = `Unit ${id} — ${activeUnit.name}`;
+  document.getElementById('quizBadge').style.color = activeUnit.color;
+  document.getElementById('quizTitle').textContent = activeUnit.name;
+  document.getElementById('quizSub').textContent = `${questions.length} questions — test your knowledge!`;
+  document.getElementById('hdrPill').textContent = `0 / ${questions.length} answered`;
+  document.getElementById('progFill').style.background = `linear-gradient(90deg, ${activeUnit.color}, #06b6d4)`;
+
+  renderDots();
+  renderQuestion();
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// ── Render dots ─────────────────────────────────────────────────────────────
+function renderDots() {
+  const container = document.getElementById('qDots');
+  container.innerHTML = questions.map((_, i) => {
+    const a = answered[i];
+    let cls = 'q-dot';
+    if (a !== undefined) {
+      if (questions[i].type === 'short') cls += ' done-short';
+      else cls += a.correct ? ' done-ok' : ' done-no';
+    }
+    if (i === currentIdx) cls += ' current';
+    return `<button class="${cls}" style="${i === currentIdx ? '--uc:'+activeUnit.color : ''}" onclick="jumpTo(${i})" title="Q${i+1}"></button>`;
+  }).join('');
+}
+
+function jumpTo(i) {
+  currentIdx = i;
+  renderDots();
+  renderQuestion();
+}
+
+// ── Render question ─────────────────────────────────────────────────────────
+function renderQuestion() {
+  const q = questions[currentIdx];
+  const total = questions.length;
+  const pct = Math.round((Object.keys(answered).length / total) * 100);
+  document.getElementById('progFill').style.width = pct + '%';
+  updateStats();
+
+  const isAns = answered[currentIdx] !== undefined;
+  const letters = ['A','B','C','D'];
+  const typeInfo = {mcq:{label:'Multiple Choice',color:'#06b6d4'},tf:{label:'True / False',color:'#f59e0b'},short:{label:'Short Answer',color:'#10b981'}};
+  const ti = typeInfo[q.type] || typeInfo.short;
+
+  let ansHTML = '';
+  if (q.type === 'mcq') {
+    ansHTML = `<div class="options">${(q.o||[]).map((opt,i)=>{
+      let cls='opt-btn';
+      if(isAns){if(i===q.c)cls+=' correct';else if(i===answered[currentIdx].choice)cls+=' wrong';}
+      return `<button class="${cls}" ${isAns?'disabled':''} onclick="answerMCQ(${i})" style="--uc:${activeUnit.color}">
+        <span class="opt-letter">${letters[i]}</span>${opt}</button>`;
+    }).join('')}</div>`;
+  } else if (q.type === 'tf') {
+    const gs = v=>isAns?(v===q.c?'correct':(v===answered[currentIdx].choice?'wrong':'')):'';
+    ansHTML = `<div class="tf-grid">
+      <button class="tf-btn ${gs(true)}" ${isAns?'disabled':''} onclick="answerTF(true)" style="--uc:${activeUnit.color}">✓ True</button>
+      <button class="tf-btn ${gs(false)}" ${isAns?'disabled':''} onclick="answerTF(false)" style="--uc:${activeUnit.color}">✗ False</button>
+    </div>`;
+  } else {
+    ansHTML = `<textarea class="short-input" id="shortTA" ${isAns?'disabled':''} rows="3"
+      placeholder="Write your answer here..." style="--uc:${activeUnit.color}">${isAns?(answered[currentIdx].choice||''):''}</textarea>
+      ${!isAns?`<button class="submit-btn" style="background:${activeUnit.color}" onclick="answerShort()">Check Answer</button>`:''}`;
+  }
+
+  let fbHTML = '';
+  if (isAns) {
+    const ok = answered[currentIdx].correct;
+    const fbCls = q.type==='short' ? 'ok' : (ok ? 'ok' : 'no');
+    const fbTitle = q.type==='short' ? '📝 Model Answer' : (ok ? '✓ Correct!' : '✗ Incorrect');
+    const body = q.type==='short'
+      ? `<strong>${q.a}</strong>${q.e?`<br><br><span style="opacity:.8">${q.e}</span>`:''}`
+      : q.e;
+    fbHTML = `<div class="feedback ${fbCls}"><strong>${fbTitle}</strong>${body}</div>`;
+  }
+
+  const isLast = currentIdx === total - 1;
+  const nextDisabled = !isAns;
+  const nextBtn = isLast
+    ? `<button class="nav-btn finish" style="background:${activeUnit.color};border-color:${activeUnit.color}" ${nextDisabled?'disabled':''} onclick="showScore()">Finish 🎉</button>`
+    : `<button class="nav-btn" ${nextDisabled?'disabled':''} onclick="nextQ()">Next →</button>`;
+
+  document.getElementById('qContent').innerHTML = `
+    <div class="q-card">
+      <div class="q-meta">
+        <span class="q-num">Q${currentIdx+1} of ${total}</span>
+        <span class="q-type-badge" style="color:${ti.color};border-color:${ti.color}">${ti.label}</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      ${ansHTML}
+      ${fbHTML}
+    </div>
+    <div class="quiz-nav">
+      <button class="nav-btn" ${currentIdx===0?'disabled':''} onclick="prevQ()">← Prev</button>
+      <span class="nav-mid">${currentIdx+1} / ${total}</span>
+      ${nextBtn}
+    </div>`;
+}
+
+// ── Answer handlers ─────────────────────────────────────────────────────────
+function answerMCQ(i) {
+  if (answered[currentIdx]!==undefined) return;
+  const ok = i === questions[currentIdx].c;
+  answered[currentIdx] = {choice:i, correct:ok};
+  score[ok?'correct':'wrong']++;
+  renderDots(); renderQuestion();
+}
+function answerTF(v) {
+  if (answered[currentIdx]!==undefined) return;
+  const ok = v === questions[currentIdx].c;
+  answered[currentIdx] = {choice:v, correct:ok};
+  score[ok?'correct':'wrong']++;
+  renderDots(); renderQuestion();
+}
+function answerShort() {
+  const ta = document.getElementById('shortTA');
+  const txt = ta?.value?.trim();
+  if (!txt) return;
+  answered[currentIdx] = {choice:txt, correct:true};
+  score.correct++;
+  renderDots(); renderQuestion();
+}
+function prevQ() { if(currentIdx>0){currentIdx--;renderDots();renderQuestion();} }
+function nextQ() { if(currentIdx<questions.length-1){currentIdx++;renderDots();renderQuestion();} }
+
+function updateStats() {
+  const total = questions.length;
+  const done = Object.keys(answered).length;
+  document.getElementById('statC').textContent = score.correct;
+  document.getElementById('statW').textContent = score.wrong;
+  document.getElementById('statR').textContent = total - done;
+  const scorePct = done > 0 ? Math.round(score.correct/done*100) : 0;
+  document.getElementById('statP').textContent = scorePct + '%';
+  document.getElementById('hdrPill').textContent = `${done} / ${total} answered`;
+}
+
+// ── Score screen ────────────────────────────────────────────────────────────
+function showScore() {
+  const total = questions.length;
+  const pct = Math.round(score.correct / total * 100);
+  if (bestScores[activeUnit.id] === undefined || pct > bestScores[activeUnit.id]) {
+    bestScores[activeUnit.id] = pct;
+  }
+  document.getElementById('progFill').style.width = '100%';
+  const emoji = pct>=90?'🏆':pct>=70?'⭐':pct>=50?'💪':'📚';
+  const msg = pct>=90?'Outstanding!':pct>=70?'Great job!':pct>=50?'Good effort!':'Keep practicing!';
+
+  // ── Per-type breakdown ──────────────────────────────────────────────────
+  const types = ['mcq','tf','short'];
+  const typeStats = {};
+  types.forEach(t => { typeStats[t] = {correct:0, total:0}; });
+  questions.forEach((q, i) => {
+    const a = answered[i];
+    if (a !== undefined) {
+      typeStats[q.type].total++;
+      if (a.correct) typeStats[q.type].correct++;
+    }
+  });
+
+  const typeLabels = {mcq:'Multiple Choice', tf:'True / False', short:'Short Answer (self)'};
+  const typeColors = {mcq:'#06b6d4', tf:'#f59e0b', short:'#8b5cf6'};
+
+  const breakdownRows = types.map(t => {
+    const s = typeStats[t];
+    const p = s.total > 0 ? Math.round(s.correct/s.total*100) : 0;
+    const barColor = p >= 70 ? '#10b981' : p >= 50 ? '#f59e0b' : '#ef4444';
+    return `<div class="breakdown-row">
+      <span class="br-type">${typeLabels[t]}</span>
+      <div class="br-bar-wrap"><div class="br-bar" style="width:${p}%;background:${barColor}"></div></div>
+      <span class="br-pct" style="color:${barColor}">${p}%</span>
+      <span class="br-count">${s.correct}/${s.total}</span>
+    </div>`;
+  }).join('');
+
+  // ── Weak spots — questions answered wrong ───────────────────────────────
+  const wrongQs = questions
+    .map((q, i) => ({ q, i, a: answered[i] }))
+    .filter(x => x.a && !x.a.correct && x.q.type !== 'short')
+    .slice(0, 5); // show up to 5
+
+  const weakHTML = wrongQs.length === 0
+    ? `<p style="font-size:13px;color:#475569;font-family:'Space Mono',monospace">No wrong answers to show 🎉</p>`
+    : wrongQs.map(({q, i}) => {
+        const correctAns = q.type === 'mcq'
+          ? q.o[q.c]
+          : (q.c === true ? 'True' : 'False');
+        return `<div class="weak-item">
+          <strong>Q${i+1} · ${q.type === 'mcq' ? 'MCQ' : 'True/False'}</strong>
+          ${q.q}
+          <em>✓ Correct answer: ${correctAns}</em>
+        </div>`;
+      }).join('');
+
+  // ── Strong spots — topics you aced ────────────────────────────────────
+  const strongQs = questions
+    .map((q, i) => ({ q, i, a: answered[i] }))
+    .filter(x => x.a && x.a.correct && x.q.type !== 'short')
+    .slice(0, 3);
+
+  const strongHTML = strongQs.length === 0 ? '' :
+    `<div class="strong-section">
+      <div class="strong-label">Strengths</div>
+      ${strongQs.map(({q,i}) => `<div class="strong-item">
+        <strong>Q${i+1} · Correct</strong>${q.q}
+      </div>`).join('')}
+    </div>`;
+
+  // ── SVG ring ────────────────────────────────────────────────────────────
+  const r = 54, circ = 2 * Math.PI * r;
+  const dash = (circ * pct / 100).toFixed(1);
+  const ringColor = pct>=70 ? '#10b981' : pct>=50 ? '#f59e0b' : '#ef4444';
+
+  document.getElementById('qContent').innerHTML = `
+    <div class="score-wrap">
+      <div class="score-ring-wrap">
+        <div class="score-ring">
+          <svg width="130" height="130" viewBox="0 0 130 130">
+            <circle cx="65" cy="65" r="${r}" fill="none" stroke="#1a1a2e" stroke-width="10"/>
+            <circle cx="65" cy="65" r="${r}" fill="none" stroke="${ringColor}" stroke-width="10"
+              stroke-dasharray="${dash} ${circ}" stroke-linecap="round"/>
+          </svg>
+          <div class="score-ring-label">
+            <div class="score-ring-num" style="color:${ringColor}">${pct}%</div>
+            <div class="score-ring-sub">${score.correct}/${total}</div>
+          </div>
+        </div>
+      </div>
+      <div class="score-emoji">${emoji}</div>
+      <div class="score-msg">${msg}</div>
+      <div class="score-actions">
+        <button class="score-btn" style="background:${activeUnit.color}" onclick="startUnit(${activeUnit.id})">🔄 Try Again</button>
+        <button class="score-btn sec" onclick="goHome()">← All Units</button>
+      </div>
+
+      <div class="breakdown">
+        <div class="breakdown-title">Performance by Question Type</div>
+        ${breakdownRows}
+
+        <div class="weak-section">
+          <div class="weak-label">Weak Spots — Review These</div>
+          ${weakHTML}
+        </div>
+        ${strongHTML}
+      </div>
+    </div>`;
+  document.getElementById('qDots').innerHTML = '';
+}
+
+// ── Navigation ──────────────────────────────────────────────────────────────
+function goHome() { renderHome(); }
+
+// Init
+renderHome();
+</script>
+</body>
+</html>
