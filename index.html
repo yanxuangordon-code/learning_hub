@@ -144,18 +144,18 @@ textarea.short-input:focus{border-color:var(--uc,#7c3aed)}
 <body>
 
 <header>
-  <div class="logo">LS Science · Workbook 7</div>
+  <div class="logo">Stage 7 Learning Hub</div>
   <div class="hdr-title">Learning Hub</div>
-  <div class="hdr-pill" id="hdrPill">750+ questions · 7 units</div>
+  <div class="hdr-pill" id="hdrPill">900+ questions · 9 subjects</div>
 </header>
 
 <div id="homeView">
   <div class="hero">
     <div class="hero-tag">Cambridge Lower Secondary · Stage 7</div>
-    <h1>Master Science<br><span>One Question at a Time</span></h1>
-    <p>100+ questions per unit across all 7 units — combining the Workbook and Learner's Book. No loading, works offline — pick a unit and start!</p>
+    <h1>Master Stage 7<br><span>Science · Maths · English</span></h1>
+    <p>900+ questions across Science (7 units + Learner's Book bonus), Maths (Algebra & Geometry) and English (all 4 skills). Works offline — pick a subject and start!</p>
   </div>
-  <div class="grid-label">Select a Unit</div>
+  <div class="grid-label">Select a Subject</div>
   <div class="units-grid" id="unitsGrid"></div>
 </div>
 
@@ -563,6 +563,150 @@ const ALL_QUESTIONS = {
   {type:"short",q:"Why are food webs more realistic than single food chains?",a:"Food webs show the many feeding relationships in an ecosystem, where most animals eat more than one type of food. A single food chain oversimplifies by showing only one path of energy flow. Food webs show how populations of species are interconnected and how the loss of one species can affect many others.",e:"Key: multiple feeding relationships, more accurate representation, interconnected species."},
   {type:"short",q:"Describe the difference between a bacterium and a virus.",a:"Bacteria are single-celled organisms (prokaryotes) with their own cell membrane and can carry out metabolic processes. Viruses are not cells — they are strands of genetic material (DNA or RNA) enclosed in a protein coat. Viruses can only reproduce inside a living host cell. Viruses are also much smaller than bacteria.",e:"Key differences: bacteria are cells; viruses are not. Viruses need a host to reproduce. Viruses are smaller."},
   {type:"short",q:"Explain why removing a herbivore from a food web can affect both plants and carnivores.",a:"If a herbivore is removed, the plants it ate are no longer controlled and may overgrow. The carnivores that ate the herbivore lose a food source and their population may decrease. This shows how species in a food web are interdependent — changes to one population ripple through the whole web.",e:"Must describe effect on both the level below (plants increase) and level above (carnivores decrease) the removed organism."},
+],
+
+// ─── UNIT 8: MATHS — ALGEBRA & GEOMETRY ──────────────────────────────────────
+8: [
+  // ── ALGEBRA ──
+  {type:"mcq",q:"What is the value of 3x + 5 when x = 4?",o:["12","17","23","9"],c:1,e:"3(4) + 5 = 12 + 5 = 17."},
+  {type:"mcq",q:"Which of the following is an expression (not an equation)?",o:["x + 3 = 7","2x + 5","y = 4x","x > 2"],c:1,e:"An expression has no equals sign. '2x + 5' is an expression. The others have = or > signs making them equations/inequalities."},
+  {type:"mcq",q:"What is the coefficient of x in the expression 7x − 3?",o:["3","−3","7","−7"],c:2,e:"The coefficient is the number multiplying the variable. In 7x, the coefficient is 7."},
+  {type:"mcq",q:"Simplify: 4a + 3b − a + 2b",o:["3a + 5b","5a + 5b","3a − 5b","7a + b"],c:0,e:"Collect like terms: (4a − a) + (3b + 2b) = 3a + 5b."},
+  {type:"mcq",q:"Solve: 2x + 3 = 11",o:["x = 3","x = 4","x = 7","x = 5"],c:1,e:"2x = 11 − 3 = 8, so x = 8 ÷ 2 = 4."},
+  {type:"mcq",q:"Solve: 5x − 2 = 13",o:["x = 2","x = 3","x = 4","x = 11"],c:1,e:"5x = 13 + 2 = 15, so x = 15 ÷ 5 = 3."},
+  {type:"mcq",q:"What is the value of 2(x + 4) when x = 3?",o:["10","11","14","9"],c:2,e:"2(3 + 4) = 2 × 7 = 14."},
+  {type:"mcq",q:"Expand: 3(x + 5)",o:["3x + 5","3x + 15","x + 15","3x + 8"],c:1,e:"Multiply each term inside by 3: 3 × x = 3x, 3 × 5 = 15. Answer: 3x + 15."},
+  {type:"mcq",q:"Expand: 2(3x − 4)",o:["6x − 4","6x − 8","5x − 8","6x + 8"],c:1,e:"2 × 3x = 6x, 2 × (−4) = −8. Answer: 6x − 8."},
+  {type:"mcq",q:"What is the nth term of the sequence 3, 5, 7, 9, …?",o:["n + 2","2n + 1","3n","2n + 3"],c:1,e:"Goes up by 2 each time. When n=1: 2(1)+1=3 ✓. When n=2: 2(2)+1=5 ✓. nth term = 2n + 1."},
+  {type:"mcq",q:"What is the 5th term of the sequence with nth term 3n − 2?",o:["13","15","11","17"],c:0,e:"3(5) − 2 = 15 − 2 = 13."},
+  {type:"mcq",q:"Solve: x/3 = 7",o:["x = 3","x = 10","x = 21","x = 4"],c:2,e:"Multiply both sides by 3: x = 7 × 3 = 21."},
+  {type:"mcq",q:"Which is the solution to 3x + 1 = 2x + 6?",o:["x = 5","x = 7","x = 3","x = 4"],c:0,e:"3x − 2x = 6 − 1, so x = 5."},
+  {type:"mcq",q:"Factorise: 6x + 9",o:["3(2x + 3)","6(x + 3)","3(2x + 9)","2(3x + 9)"],c:0,e:"HCF of 6 and 9 is 3. Factor out 3: 3(2x + 3)."},
+  {type:"mcq",q:"If y = 2x + 3, what is y when x = −1?",o:["−1","1","5","−5"],c:1,e:"y = 2(−1) + 3 = −2 + 3 = 1."},
+  {type:"mcq",q:"What is the gradient of the line y = 3x − 7?",o:["−7","3","7","−3"],c:1,e:"In y = mx + c, the gradient is m. Here m = 3."},
+  {type:"mcq",q:"What is the y-intercept of y = 4x + 2?",o:["4","−2","2","−4"],c:2,e:"The y-intercept is c in y = mx + c. Here c = 2 — the line crosses the y-axis at (0, 2)."},
+  {type:"mcq",q:"Which equation has gradient −2 and passes through (0, 5)?",o:["y = 5x − 2","y = −2x − 5","y = −2x + 5","y = 2x + 5"],c:2,e:"y = mx + c where m = −2 and c = 5. So y = −2x + 5."},
+  {type:"mcq",q:"Solve: 4(x − 1) = 20",o:["x = 5","x = 6","x = 4","x = 21"],c:1,e:"4x − 4 = 20 → 4x = 24 → x = 6."},
+  {type:"mcq",q:"Simplify: 5x² + 3x − 2x² + x",o:["3x² + 4x","7x² + 4x","3x² + 2x","3x² − 4x"],c:0,e:"(5x² − 2x²) + (3x + x) = 3x² + 4x."},
+  {type:"mcq",q:"Which represents a linear (straight-line) relationship?",o:["y = x²","y = 3x + 1","y = x³ − 2","y = 1/x"],c:1,e:"A linear equation has x to the power of 1 only. y = 3x + 1 is linear. The others have x², x³, or 1/x, making them curves."},
+  {type:"mcq",q:"What is the value of 4² − 3 × 2?",o:["26","10","22","13"],c:1,e:"Use BIDMAS/BODMAS: 4² = 16 first, then 3 × 2 = 6, then 16 − 6 = 10."},
+  {type:"mcq",q:"If 2x − y = 10 and x = 6, what is y?",o:["y = 2","y = 22","y = −2","y = 4"],c:0,e:"2(6) − y = 10 → 12 − y = 10 → y = 2."},
+  {type:"mcq",q:"What is the term-to-term rule for: 2, 6, 18, 54, …?",o:["Add 4","Multiply by 3","Add 12","Multiply by 4"],c:1,e:"Each term is multiplied by 3: 2 × 3 = 6, 6 × 3 = 18, 18 × 3 = 54. This is a geometric sequence."},
+  {type:"mcq",q:"Expand and simplify: (x + 2)(x + 3)",o:["x² + 6","x² + 5x + 6","x² + 5x + 5","2x + 5"],c:1,e:"FOIL: x² + 3x + 2x + 6 = x² + 5x + 6."},
+  // ── GEOMETRY ──
+  {type:"mcq",q:"What is the sum of interior angles in a triangle?",o:["90°","180°","270°","360°"],c:1,e:"The interior angles of any triangle always sum to 180°."},
+  {type:"mcq",q:"A rectangle has length 8 cm and width 5 cm. What is its area?",o:["26 cm²","13 cm²","40 cm²","80 cm²"],c:2,e:"Area of rectangle = length × width = 8 × 5 = 40 cm²."},
+  {type:"mcq",q:"What is the perimeter of a square with side 7 cm?",o:["14 cm","21 cm","28 cm","49 cm"],c:2,e:"Perimeter of square = 4 × side = 4 × 7 = 28 cm."},
+  {type:"mcq",q:"Area of a triangle with base 10 cm and perpendicular height 6 cm:",o:["30 cm²","60 cm²","16 cm²","8 cm²"],c:0,e:"Area of triangle = ½ × base × height = ½ × 10 × 6 = 30 cm²."},
+  {type:"mcq",q:"Circumference of a circle with diameter 10 cm (π ≈ 3.14):",o:["31.4 cm","15.7 cm","62.8 cm","314 cm"],c:0,e:"Circumference = π × d = 3.14 × 10 = 31.4 cm."},
+  {type:"mcq",q:"Area of a circle with radius 5 cm (π ≈ 3.14):",o:["15.7 cm²","31.4 cm²","78.5 cm²","314 cm²"],c:2,e:"Area = π × r² = 3.14 × 25 = 78.5 cm²."},
+  {type:"mcq",q:"Two angles on a straight line sum to:",o:["90°","180°","270°","360°"],c:1,e:"Angles on a straight line are supplementary and always sum to 180°."},
+  {type:"mcq",q:"An isosceles triangle has:",o:["All sides equal","Two equal sides and two equal base angles","No equal sides","All angles 60°"],c:1,e:"An isosceles triangle has exactly two equal sides, and the angles opposite those sides are also equal."},
+  {type:"mcq",q:"Volume of a cuboid 4 cm × 3 cm × 5 cm:",o:["12 cm³","47 cm³","60 cm³","24 cm³"],c:2,e:"Volume = l × w × h = 4 × 3 × 5 = 60 cm³."},
+  {type:"mcq",q:"An angle of 135° is best described as:",o:["Acute","Right","Obtuse","Reflex"],c:2,e:"Obtuse angles are between 90° and 180°. 135° is obtuse."},
+  {type:"mcq",q:"A triangle has angles 55° and 70°. Find the third angle.",o:["55°","125°","65°","35°"],c:0,e:"55 + 70 = 125. Missing angle = 180 − 125 = 55°."},
+  {type:"mcq",q:"A trapezium (trapezoid) has:",o:["4 equal sides","Exactly one pair of parallel sides","Two pairs of parallel sides","No parallel sides"],c:1,e:"A trapezium has exactly one pair of parallel sides."},
+  {type:"mcq",q:"Area of a parallelogram with base 9 cm and perpendicular height 4 cm:",o:["26 cm²","36 cm²","13 cm²","18 cm²"],c:1,e:"Area = base × perpendicular height = 9 × 4 = 36 cm²."},
+  {type:"mcq",q:"Interior angles in a quadrilateral sum to:",o:["180°","270°","360°","540°"],c:2,e:"Any quadrilateral's interior angles sum to 360°."},
+  {type:"mcq",q:"Surface area of a cube with sides 3 cm:",o:["9 cm²","27 cm²","54 cm²","18 cm²"],c:2,e:"6 faces, each 3² = 9 cm². Total = 6 × 9 = 54 cm²."},
+  {type:"mcq",q:"An equilateral triangle has angles of:",o:["30°, 60°, 90°","45°, 45°, 90°","60°, 60°, 60°","50°, 60°, 70°"],c:2,e:"All three sides are equal, so all three angles are equal: 180° ÷ 3 = 60° each."},
+  {type:"mcq",q:"Alternate angles formed by a transversal crossing parallel lines are:",o:["Supplementary","Equal","Complementary","Always 90°"],c:1,e:"Alternate (Z) angles are always equal when formed by a transversal crossing parallel lines."},
+  {type:"mcq",q:"The Pythagorean theorem states that in a right-angled triangle:",o:["a + b = c","a² + b² = c²","a × b = c","a² − b² = c²"],c:1,e:"a² + b² = c², where c is the hypotenuse (longest side, opposite the right angle)."},
+  {type:"mcq",q:"What is the radius of a circle with diameter 18 cm?",o:["9 cm","36 cm","18 cm","6 cm"],c:0,e:"Radius = diameter ÷ 2 = 18 ÷ 2 = 9 cm."},
+  {type:"mcq",q:"Co-interior angles (same-side interior) between parallel lines add up to:",o:["90°","180°","270°","360°"],c:1,e:"Co-interior (C-angles) are supplementary — they sum to 180° when formed by a transversal crossing parallel lines."},
+  {type:"tf",q:"A straight angle measures 90°.",c:false,e:"A straight angle is 180°. A right angle is 90°."},
+  {type:"tf",q:"The perimeter of a circle is called its circumference.",c:true,e:"The circumference is the distance all the way round a circle — its perimeter."},
+  {type:"tf",q:"A rhombus has four equal sides but angles that are not necessarily 90°.",c:true,e:"A rhombus (like a diamond shape) has 4 equal sides. Its angles are equal in opposite pairs but need not be 90°."},
+  {type:"tf",q:"Volume is measured in square units (e.g. cm²).",c:false,e:"Volume uses cubic units (cm³, m³). Area uses square units (cm², m²)."},
+  {type:"tf",q:"All squares are rectangles.",c:true,e:"A square satisfies all the properties of a rectangle (4 right angles, opposite sides equal). It's a special case of rectangle."},
+  {type:"tf",q:"The gradient of a horizontal line is 0.",c:true,e:"Horizontal lines have no 'rise' for any 'run', so gradient = rise/run = 0/run = 0."},
+  {type:"tf",q:"An expression and an equation are the same thing.",c:false,e:"An expression has no equals sign (e.g. 3x + 2). An equation has an equals sign and states two things are equal (e.g. 3x + 2 = 8)."},
+  {type:"tf",q:"Corresponding angles between parallel lines are equal.",c:true,e:"Corresponding (F-angles) are in matching positions and are always equal when lines are parallel."},
+  {type:"tf",q:"Doubling the radius of a circle also doubles its area.",c:false,e:"Area = πr². Doubling r gives π(2r)² = 4πr² — the area quadruples, not doubles."},
+  {type:"tf",q:"A scalene triangle has no equal sides and no equal angles.",c:true,e:"Scalene means all three sides and all three angles are different."},
+  {type:"short",q:"Solve: 3x + 7 = 22. Show your working.",a:"3x = 22 − 7 = 15. x = 15 ÷ 3 = 5.",e:"Must show: subtract 7 from both sides, then divide by 3. Answer: x = 5."},
+  {type:"short",q:"Expand and simplify: 2(x + 3) + 4(x − 1)",a:"2x + 6 + 4x − 4 = 6x + 2.",e:"Expand both brackets first, then collect like terms."},
+  {type:"short",q:"A triangle has angles x, 2x and 30°. Find x.",a:"x + 2x + 30 = 180 → 3x + 30 = 180 → 3x = 150 → x = 50°.",e:"Use: angles in triangle = 180°. Form and solve the equation."},
+  {type:"short",q:"Find the area AND perimeter of a rectangle 12 cm long and 7 cm wide.",a:"Area = 12 × 7 = 84 cm². Perimeter = 2(12 + 7) = 2 × 19 = 38 cm.",e:"Area = l × w. Perimeter = 2(l + w). Both units required."},
+  {type:"short",q:"A right-angled triangle has legs of 6 cm and 8 cm. Find the hypotenuse.",a:"c² = 6² + 8² = 36 + 64 = 100. c = √100 = 10 cm.",e:"Apply Pythagoras: a² + b² = c². Square root the result."},
+  {type:"short",q:"Write the nth term of the sequence: 5, 8, 11, 14, …",a:"Common difference = 3. nth term = 3n + 2. Check: n=1 → 5 ✓, n=2 → 8 ✓.",e:"Identify common difference (3), find constant by substituting n=1."},
+  {type:"short",q:"The circumference of a circle is 62.8 cm. Find its radius. (π ≈ 3.14)",a:"C = πd → d = 62.8 ÷ 3.14 = 20 cm. Radius = 20 ÷ 2 = 10 cm.",e:"Find diameter (C ÷ π), then halve for radius."},
+  {type:"short",q:"Factorise fully: 12x + 8",a:"HCF of 12 and 8 is 4. Answer: 4(3x + 2).",e:"Find HCF, factor it out, write remaining terms in bracket."},
+  {type:"short",q:"A line has equation y = −3x + 6. State the gradient and y-intercept.",a:"Gradient = −3. Y-intercept = 6 (crosses y-axis at (0, 6)).",e:"Identify m (coefficient of x) and c (constant) in y = mx + c."},
+  {type:"short",q:"A right-angled triangle has hypotenuse 13 cm and one leg of 5 cm. Find the other leg.",a:"5² + b² = 13² → 25 + b² = 169 → b² = 144 → b = 12 cm.",e:"Rearrange Pythagoras: b² = c² − a². Then square root."},
+],
+
+// ─── UNIT 9: ENGLISH — ALL SKILLS ─────────────────────────────────────────────
+9: [
+  // ── GRAMMAR & PUNCTUATION ──
+  {type:"mcq",q:"Which sentence uses the comma correctly?",o:["I went to the shop, and bought milk.","Although it was raining, we still went outside.","She likes cats, and dogs is her favourite.","He ran fast, because he was late."],c:1,e:"A comma follows an introductory subordinate clause. 'Although it was raining,' is the subordinate clause before the main clause."},
+  {type:"mcq",q:"What is the subject of: 'The old dog chased the ball.'?",o:["chased","ball","old","The old dog"],c:3,e:"The subject performs the action. 'The old dog' is doing the chasing."},
+  {type:"mcq",q:"Which word is a subordinating conjunction?",o:["quickly","beautiful","although","running"],c:2,e:"'Although' joins a subordinate clause to a main clause (subordinating conjunction). The others are an adverb, adjective and verb."},
+  {type:"mcq",q:"Which punctuation mark introduces a list?",o:["Comma","Full stop","Colon","Semi-colon"],c:2,e:"A colon (:) introduces a list or explanation: 'You need three things: courage, patience and skill.'"},
+  {type:"mcq",q:"What is the correct possessive form for 'the books belonging to James'?",o:["James's books","Jameses books","James' books","Jamess books"],c:0,e:"For singular names ending in s, add 's. James's is the standard form taught at this level."},
+  {type:"mcq",q:"Which is a complex sentence?",o:["She ran fast.","He ate a sandwich and drank water.","When the bell rang, the students left.","The cat sat."],c:2,e:"A complex sentence has a main clause + at least one subordinate clause. 'When the bell rang' is the subordinate clause."},
+  {type:"mcq",q:"A semi-colon is best used to:",o:["Introduce a list","Join two related independent clauses","Indicate a question","Show strong emotion"],c:1,e:"A semi-colon links two complete, closely related sentences. E.g. 'It was cold; she put on her coat.'"},
+  {type:"mcq",q:"What type of word is 'rapidly' in 'She ran rapidly'?",o:["Adjective","Noun","Adverb","Preposition"],c:2,e:"'Rapidly' modifies the verb 'ran' — it tells us how she ran. Adverbs modify verbs, adjectives or other adverbs."},
+  {type:"mcq",q:"Which sentence is in the passive voice?",o:["The chef cooked the meal.","The meal was cooked by the chef.","She finished her homework.","He kicked the ball hard."],c:1,e:"Passive voice: object becomes subject. 'The meal' (what was cooked) is now the subject. 'Was cooked' = passive verb form."},
+  {type:"mcq",q:"What does an apostrophe of omission indicate?",o:["Possession","A pause in thought","Letters omitted in a contraction","End of a sentence"],c:2,e:"Apostrophes of omission mark missing letters: can't = can not, it's = it is, they're = they are."},
+  {type:"mcq",q:"Which is a compound sentence?",o:["Because it rained, we stayed inside.","She sings.","The dog barked, and the cat ran away.","Running fast, he reached the bus stop."],c:2,e:"A compound sentence joins two independent clauses with a coordinating conjunction (FANBOYS). 'and' joins two complete ideas here."},
+  {type:"mcq",q:"Choose correctly: '_______ going to the park.'",o:["There","Their","They're","Theyre"],c:2,e:"They're = they are. 'There' = a place. 'Their' = belonging to them. 'They're going' means 'they are going'."},
+  {type:"mcq",q:"What is the object in: 'Maya kicked the ball.'?",o:["Maya","kicked","the ball","hard"],c:2,e:"The direct object receives the action of the verb. 'The ball' is what was kicked."},
+  {type:"mcq",q:"Which word is a preposition?",o:["jump","beside","softly","cheerful"],c:1,e:"Prepositions show relationship or position. 'Beside' shows position (e.g. beside the river)."},
+  {type:"mcq",q:"'Fewer' vs 'less' — which is correct: '_____ people attended'?",o:["Less","Fewer","Either","Neither"],c:1,e:"'Fewer' is used with countable nouns (people, chairs, mistakes). 'Less' is used with uncountable nouns (water, time, energy)."},
+  // ── VOCABULARY & SPELLING ──
+  {type:"mcq",q:"What does the prefix 'anti-' mean?",o:["Before","Against","After","With"],c:1,e:"'Anti-' means against or opposed to: antibiotic (against bacteria), anticlockwise (opposite direction), antisocial."},
+  {type:"mcq",q:"What does 'benevolent' mean?",o:["Cruel","Wealthy","Kind and generous","Powerful"],c:2,e:"'Benevolent' (Latin: bene = well + volent = wishing) means kind, generous and good-hearted."},
+  {type:"mcq",q:"Which word is a synonym of 'arduous'?",o:["Easy","Gruelling","Beautiful","Quiet"],c:1,e:"'Arduous' means requiring great effort or extremely difficult. Synonyms: gruelling, strenuous, challenging, demanding."},
+  {type:"mcq",q:"What does the suffix '-ology' mean?",o:["Fear of","Study of","Without","Full of"],c:1,e:"'-ology' = study of (from Greek logos). Biology = study of life. Psychology = study of the mind. Geology = study of Earth."},
+  {type:"mcq",q:"Choose the correctly spelled word:",o:["Occurance","Occurrence","Occurence","Ocurrence"],c:1,e:"'Occurrence' — note the double c AND double r. Occur → occurring → occurrence."},
+  {type:"mcq",q:"What does 'ambiguous' mean?",o:["Very clear","Open to more than one interpretation","Extremely large","Bored"],c:1,e:"Ambiguous means having more than one possible meaning — unclear which interpretation is intended."},
+  {type:"mcq",q:"An antonym of 'transparent' is:",o:["Clear","Obvious","Opaque","Glassy"],c:2,e:"'Transparent' = see-through. Antonym = 'opaque' — not possible to see through."},
+  {type:"mcq",q:"The prefix 'mis-' in 'misunderstand' means:",o:["Again","Wrongly or badly","Before","Not enough"],c:1,e:"'Mis-' means wrongly or badly: misunderstand = understand wrongly. Mislead, misspell, misplace."},
+  {type:"mcq",q:"Which word is an example of onomatopoeia?",o:["Beautiful","Sizzle","Slowly","Enormous"],c:1,e:"Onomatopoeia: words that sound like what they describe. 'Sizzle' sounds like frying. Also: crash, buzz, hiss, whoosh."},
+  {type:"mcq",q:"What does 'eloquent' mean?",o:["Clumsy with words","Fluent and persuasive in speech or writing","Silent","Confusing"],c:1,e:"'Eloquent' describes clear, persuasive, well-expressed speech or writing that moves or convinces the audience."},
+  // ── READING COMPREHENSION ──
+  {type:"mcq",q:"What does 'inference' mean in reading?",o:["Finding an exact quote","Working out meaning from clues in the text","Summarising a passage","Defining vocabulary"],c:1,e:"Inference = reading between the lines. Using textual evidence + prior knowledge to deduce what is implied but not directly stated."},
+  {type:"mcq",q:"A text presenting both sides of an argument fairly is best described as:",o:["Biased","Balanced","One-sided","Persuasive"],c:1,e:"A balanced text presents arguments for AND against without favouring either side — giving fair representation to both views."},
+  {type:"mcq",q:"What is the purpose of a topic sentence?",o:["To end the paragraph","To introduce the paragraph's main idea","To give an example","To quote someone"],c:1,e:"A topic sentence states the main idea of the paragraph. It is usually the first sentence, signalling what the paragraph will discuss."},
+  {type:"mcq",q:"What is the difference between a fact and an opinion?",o:["Opinions are always wrong","Opinions can be verified; facts cannot","Facts can be verified; opinions express a viewpoint","There is no difference"],c:2,e:"A fact can be objectively proven true or false. An opinion expresses a personal judgement or belief that cannot be verified."},
+  {type:"mcq",q:"Which literary device is used in: 'The moon is a silver coin'?",o:["Simile","Personification","Metaphor","Alliteration"],c:2,e:"A metaphor directly states one thing IS another (no 'like' or 'as'). The moon IS described as a silver coin — this is a metaphor."},
+  {type:"mcq",q:"Alliteration is:",o:["Words that rhyme","Repetition of the same initial consonant sound","A comparison using 'like' or 'as'","Giving human qualities to objects"],c:1,e:"Alliteration repeats the same consonant sound at the start of nearby words. E.g. 'Peter Piper picked a peck of pickled peppers.'"},
+  {type:"mcq",q:"What does 'protagonist' mean?",o:["The villain","The narrator","The main character","The author"],c:2,e:"The protagonist is the central character of a story, not necessarily the hero — they face the main conflict."},
+  {type:"mcq",q:"Which is an example of personification?",o:["As fast as lightning","The tree whispered secrets to the wind","The moon is a coin","Boom! Bang! Crash!"],c:1,e:"Personification gives human qualities to non-human things. Trees cannot whisper — giving a tree this human action is personification."},
+  {type:"mcq",q:"What are context clues?",o:["Clues about the setting","Surrounding words that help work out the meaning of an unknown word","Clues left by characters","The title of the text"],c:1,e:"Context clues are the words and sentences around an unfamiliar word that help you deduce its meaning without a dictionary."},
+  {type:"mcq",q:"What is the purpose of subheadings in a non-fiction text?",o:["Summarise the whole text","Signal a new section and guide the reader","Add humour","Create suspense"],c:1,e:"Subheadings organise non-fiction into sections, helping readers navigate and preview what each section will cover."},
+  // ── WRITING SKILLS ──
+  {type:"mcq",q:"What is the purpose of a rhetorical question in persuasive writing?",o:["To get a direct answer","To engage readers and make them think without expecting a reply","To confuse the reader","To add humour"],c:1,e:"Rhetorical questions are asked for effect, not for an answer. They invite readers to consider the writer's point of view."},
+  {type:"mcq",q:"The 'rule of three' (tricolon) involves:",o:["Listing three items for emphasis and rhythm","Using three paragraphs","Having three characters","Writing three sentences per paragraph"],c:0,e:"The rule of three uses three items together for persuasive or rhetorical effect. E.g. 'Fast, fearless and free.' It creates rhythm and memorability."},
+  {type:"mcq",q:"In a formal letter, if you do NOT know the recipient's name, you sign off:",o:["Yours sincerely","Lots of love","Yours faithfully","Best wishes"],c:2,e:"'Yours faithfully' is used after 'Dear Sir/Madam'. 'Yours sincerely' is used when you have used the recipient's actual name."},
+  {type:"mcq",q:"What does PEEL stand for in paragraph writing?",o:["Point, End, Explain, Link","Point, Evidence, Explanation, Link","Paragraph, Example, Evidence, List","Point, Evidence, Expand, Leave"],c:1,e:"PEEL = Point (main idea), Evidence (support), Explanation (analysis), Link (connect back/forward). It creates structured analytical paragraphs."},
+  {type:"mcq",q:"Which sentence uses the most formal register?",o:["So anyway, it's a big deal.","We should totally do this!","Therefore, we must consider the implications carefully.","Loads of people think it's great."],c:2,e:"Formal register: no contractions, no slang, precise vocabulary, professional tone. 'Therefore, we must consider the implications' meets all criteria."},
+  {type:"mcq",q:"Varying sentence length in writing helps to:",o:["Always use long sentences","Create rhythm, control pace and add emphasis","Use only simple sentences","Count words per sentence"],c:1,e:"Mixing short and long sentences creates rhythm. Short sentences can create drama and impact. Longer sentences build and develop ideas."},
+  {type:"mcq",q:"Which is an example of emotive language?",o:["The dog sat down.","Studies show 60% agree.","The innocent children suffered needlessly.","The temperature was 25°C."],c:2,e:"Emotive language triggers emotional responses. 'Innocent children suffered needlessly' uses 'innocent' and 'needlessly' to evoke sympathy and outrage."},
+  {type:"mcq",q:"Which connective signals contrast or counter-argument?",o:["Furthermore","Therefore","However","Similarly"],c:2,e:"'However' introduces contrast. 'Furthermore' adds a point. 'Therefore' shows consequence. 'Similarly' shows comparison."},
+  {type:"mcq",q:"What is the purpose of a conclusion in an essay?",o:["Introduce new evidence","Summarise arguments and leave a final impression","List all facts","Ask a new question"],c:1,e:"A strong conclusion synthesises arguments and reinforces the main point — it should NOT introduce new ideas or simply repeat the introduction."},
+  {type:"mcq",q:"A narrative essay primarily aims to:",o:["Argue a point","Describe information factually","Tell a story with literary techniques","Instruct the reader"],c:2,e:"Narrative writing tells a story using literary techniques — dialogue, descriptive language, structure and tension — to engage the reader."},
+  {type:"tf",q:"A colon and a semi-colon can always be used interchangeably.",c:false,e:"A colon introduces a list or explanation. A semi-colon joins two related independent clauses. They have different functions."},
+  {type:"tf",q:"'Its' (without apostrophe) shows possession.",c:true,e:"'Its' is the possessive pronoun (like his, her, their). 'It's' (with apostrophe) = 'it is'. Never use an apostrophe for possessive 'its'."},
+  {type:"tf",q:"Metaphors use the words 'like' or 'as' to make comparisons.",c:false,e:"Similes use 'like' or 'as'. Metaphors state one thing IS another directly, without comparative words."},
+  {type:"tf",q:"The active voice is generally more direct and engaging than the passive.",c:true,e:"Active: 'She wrote the report' (direct, energetic). Passive: 'The report was written' (indirect). Active voice is preferred in most writing."},
+  {type:"tf",q:"Formal writing should avoid contractions (e.g. don't, can't, it's).",c:true,e:"Contractions are informal. In formal writing, use full forms: do not, cannot, it is. This maintains authority and professionalism."},
+  {type:"tf",q:"Each paragraph should focus on one main idea.",c:true,e:"One idea per paragraph is a core principle of well-structured writing. Multiple ideas in one paragraph creates confusion."},
+  {type:"tf",q:"Adverbials can only appear at the end of a sentence.",c:false,e:"Adverbials (e.g. 'Suddenly', 'In the morning', 'With great care') can appear at the start, middle or end of a sentence for variety."},
+  {type:"tf",q:"Alliteration can only appear at the start of a sentence.",c:false,e:"Alliteration can appear anywhere in a sentence — it only requires repeated initial consonant sounds in nearby words."},
+  {type:"tf",q:"A persuasive text can use rhetorical questions, emotive language and the rule of three.",c:true,e:"All three are classic persuasive techniques: rhetorical questions engage, emotive language stirs feeling, rule of three adds emphasis and rhythm."},
+  {type:"tf",q:"'Fewer' is used for countable nouns and 'less' for uncountable nouns.",c:true,e:"Fewer people (countable). Less water (uncountable). Fewer mistakes. Less time. A very common grammar test point."},
+  {type:"short",q:"Write a sentence using a colon to introduce a list correctly.",a:"Example: 'I packed three essentials: a map, a torch and warm clothing.' The colon follows a complete statement and introduces the list.",e:"Colon must follow a complete clause. Award marks for correct placement and a clear list of items."},
+  {type:"short",q:"Explain the difference between a simile and a metaphor. Give one example of each.",a:"A simile compares using 'like' or 'as': 'Her laughter was like bells.' A metaphor states one thing IS another: 'Her laughter was music.' Both create vivid comparisons but a metaphor is more direct.",e:"Must define both, identify the 'like/as' distinction, and give a correct example of each."},
+  {type:"short",q:"Rewrite in passive voice: 'The goalkeeper saved the penalty.'",a:"The penalty was saved by the goalkeeper.",e:"Structure: object → 'was/were' + past participle → 'by' + agent (optional). 'by the goalkeeper' may be omitted."},
+  {type:"short",q:"Identify and explain ONE language technique in: 'The storm screamed and the windows wept.'",a:"Personification — the storm is given a human action (screaming) and the windows are given a human action (weeping). This makes the description more vivid, dramatic and emotionally powerful.",e:"Must name the technique AND explain its effect on the reader. Not just identification."},
+  {type:"short",q:"Write a persuasive topic sentence arguing schools should have longer lunch breaks.",a:"Example: 'Schools must extend the lunch break immediately, as well-rested, well-nourished students consistently perform better academically.' (Any clear topic sentence with a strong argument.)",e:"Must present a clear position. Credit strong verbs, precise vocabulary and any rhetorical techniques."},
+  {type:"short",q:"Explain what PEEL stands for and how it improves paragraph writing.",a:"P = Point (state your main argument). E = Evidence (a quote, statistic or example). E = Explanation (how the evidence supports your point). L = Link (connect back to the question or forward to next paragraph). PEEL ensures paragraphs are logical, focused and well-supported.",e:"All four letters must be correctly defined and the benefit explained."},
+  {type:"short",q:"Correct all errors: 'Their going to there house over their.'",a:"They're going to their house over there. ('They're' = they are. 'their' = belonging to them. 'there' = a place.)",e:"All three homophones must be corrected. Explanation of each earns maximum marks."},
+  {type:"short",q:"Explain the effect of short sentences in a narrative.",a:"Short sentences create pace, tension and impact. They can mirror fast action, shock the reader or emphasise a key moment. E.g. 'She turned. He was gone.' feels far more dramatic than the same idea expressed in one long, complex sentence.",e:"Must identify at least one effect (tension/pace/impact) and explain how/why it works."},
+  {type:"short",q:"Identify the subject, verb and object in: 'The scientist discovered a new planet.'",a:"Subject: The scientist (performs the action). Verb: discovered (the action). Object: a new planet (receives the action).",e:"All three correctly identified. Minor phrasing variations acceptable."},
+  {type:"short",q:"Write one example each of: a simile, a metaphor, and personification on the theme of winter.",a:"Simile: 'The snow fell like a white blanket across the fields.' Metaphor: 'Winter was a thief, stealing the last warmth from the earth.' Personification: 'The frost crept silently across the windowpane.' (Any valid examples on a winter theme.)",e:"Must correctly demonstrate all three techniques. Theme of winter must be clear in each."},
 ]
 };
 
@@ -576,7 +720,9 @@ const UNITS = [
   {id:4,name:"Grouping Organisms",icon:"🌿",color:"#10b981",desc:"Classification, kingdoms, species, dichotomous keys"},
   {id:5,name:"Properties of Materials",icon:"🧪",color:"#ef4444",desc:"Metals, alloys, separation techniques, acids and alkalis"},
   {id:6,name:"Earth Physics",icon:"🌍",color:"#ec4899",desc:"Sound, Earth's structure, tectonic plates, eclipses"},
-  {id:7,name:"Microorganisms",icon:"🦠",color:"#8b5cf6",desc:"Microbes, food chains, nutrient cycles, ecosystems"}
+  {id:7,name:"Microorganisms",icon:"🦠",color:"#8b5cf6",desc:"Microbes, food chains, nutrient cycles, ecosystems"},
+  {id:8,name:"Maths · Algebra & Geometry",icon:"📐",color:"#0ea5e9",desc:"Expressions, equations, sequences, lines, angles, area, volume, Pythagoras"},
+  {id:9,name:"English · All Skills",icon:"📝",color:"#f97316",desc:"Grammar, punctuation, vocabulary, comprehension, writing techniques"}
 ];
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -594,7 +740,7 @@ let bestScores = {};
 function renderHome() {
   document.getElementById('homeView').style.display = 'block';
   document.getElementById('quizView').style.display = 'none';
-  document.getElementById('hdrPill').textContent = '750+ questions · 7 units';
+  document.getElementById('hdrPill').textContent = '900+ questions · 9 subjects';
 
   const g = document.getElementById('unitsGrid');
   g.innerHTML = UNITS.map(u => {
